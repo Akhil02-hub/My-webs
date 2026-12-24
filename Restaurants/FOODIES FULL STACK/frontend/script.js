@@ -1038,7 +1038,7 @@ async function orderCart() {
 
     msg +=
         `Total: ₹${formatMoney(total)}\n\n` +
-        'Please confirm my order.';
+        'Please confirm my order. From your official webiste - https://foodieskodad.vercel.app';
 
     const shouldSend = confirm(
         'Send order via WhatsApp? Your cart will be cleared after ordering.'

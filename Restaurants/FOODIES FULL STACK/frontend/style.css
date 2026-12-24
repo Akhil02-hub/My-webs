@@ -14,13 +14,13 @@
 :root {
     --color-deep-brown: #1B1612;
     --color-cream: #F7F2E9;
-    --color-warm-orange: #D66A2B;
+    --color-warm-orange: #A84E1B;
     --color-muted-gold: #C99A52;
     --color-white: #FFFFFF;
     --color-charcoal: #2A2420;
-    --color-gray: #8A7E72;
+    --color-gray: #6B5F55;
     --color-light-gray: #E8E0D6;
-    --color-success: #2D8F5C;
+    --color-success: #1F6E47;
     --color-error: #C0392B;
 
     --font-heading: 'Playfair Display', serif;
@@ -33,11 +33,26 @@
     --radius: 16px;
     --radius-sm: 8px;
 
-    --transition: .35s cubic-bezier(.4, 0, .2, 1);
+    --transition: background-color .35s cubic-bezier(.4, 0, .2, 1), color .35s cubic-bezier(.4, 0, .2, 1), border-color .35s cubic-bezier(.4, 0, .2, 1), transform .35s cubic-bezier(.4, 0, .2, 1), box-shadow .35s cubic-bezier(.4, 0, .2, 1), opacity .35s cubic-bezier(.4, 0, .2, 1);
+
+    --z-scrolltop: 900;
+    --z-nav: 1000;
+    --z-overlay: 1040;
+    --z-drawer: 1050;
+    --z-floating: 1100;
+    --z-dropdown: 1200;
+    --z-cart-overlay: 1998;
+    --z-cart: 1999;
+    --z-auth: 8000;
+    --z-toast: 9000;
+    --z-lightbox: 9500;
+    --z-loading: 10000;
 }
 
 html {
     scroll-behavior: smooth;
+    scrollbar-gutter: stable;
+    scroll-padding-top: 88px;
     -webkit-font-smoothing: antialiased;
 }
 
@@ -46,8 +61,13 @@ body {
     background: var(--color-cream);
     color: var(--color-charcoal);
     line-height: 1.6;
-    overflow-x: clip;
-    /* Fixes iOS Safari bugs better than hidden */
+    overflow-x: hidden;
+}
+
+@supports (overflow-x: clip) {
+    body {
+        overflow-x: clip;
+    }
 }
 
 body.cart-open {
@@ -76,6 +96,15 @@ button {
 
 ul {
     list-style: none;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    line-height: 1.15;
 }
 
 .container {
@@ -122,26 +151,25 @@ ul {
 }
 
 .btn-primary {
-    background: linear-gradient(135deg, var(--color-warm-orange), #e67e22);
-    color: var(--color-white);
+    background: linear-gradient(135deg, var(--color-warm-orange), #8F3E12);
+    color: #fff;
     box-shadow: 0 4px 15px rgba(214, 106, 43, 0.4);
     border: none;
-    transition: all 0.3s ease;
+    transition: var(--transition);
 }
 
 .btn-primary:hover,
 .btn-primary:focus-visible {
     transform: translateY(-3px) scale(1.02);
     box-shadow: 0 8px 25px rgba(214, 106, 43, 0.6);
-    outline: none;
 }
 
 .btn-secondary {
     background: rgba(255, 255, 255, 0.1);
     backdrop-filter: blur(10px);
     border: 1px solid rgba(255, 255, 255, 0.3);
-    color: var(--color-white);
-    transition: all 0.3s ease;
+    color: #fff;
+    transition: var(--transition);
 }
 
 .btn-secondary:hover,
@@ -170,13 +198,13 @@ ul {
 }
 
 .btn-order {
-    background: #2d8f5c;
+    background: var(--color-success);
     color: #fff;
 }
 
 .btn-order:hover,
 .btn-order:focus-visible {
-    background: #1f6e47;
+    background: #174F33;
     transform: translateY(-2px);
 }
 
@@ -187,13 +215,22 @@ ul {
 #loading-screen {
     position: fixed;
     inset: 0;
-    z-index: 9999;
+    z-index: var(--z-loading);
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
     background: var(--color-deep-brown);
     transition: opacity .8s ease, visibility .8s ease;
+    animation: loaderFailSafe 0s 10s forwards;
+}
+
+@keyframes loaderFailSafe {
+    to {
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+    }
 }
 
 #loading-screen.hidden {
@@ -231,14 +268,14 @@ ul {
 .navbar {
     position: fixed;
     inset: 0 0 auto;
-    z-index: 1000;
-    padding: 16px 0;
+    z-index: var(--z-nav);
+    padding: calc(16px + env(safe-area-inset-top)) 0 16px;
     background: transparent;
     transition: var(--transition);
 }
 
 .navbar.scrolled {
-    padding: 10px 0;
+    padding: calc(10px + env(safe-area-inset-top)) 0 10px;
     background: var(--color-deep-brown);
     box-shadow: 0 4px 20px rgba(0, 0, 0, .2);
 }
@@ -260,6 +297,11 @@ ul {
     font-weight: 700;
     letter-spacing: 1px;
     white-space: nowrap;
+}
+
+.brand-link:hover,
+.brand-link:focus-visible {
+    opacity: .85;
 }
 
 .nav-links {
@@ -322,18 +364,8 @@ ul {
     border: 1px solid rgba(255, 255, 255, .22);
     border-radius: 50px;
     background: rgba(255, 255, 255, .10);
-    color: #fff !important;
+    color: #fff;
     font: inherit;
-    outline: none;
-}
-
-.nav-search input::placeholder {
-    color: rgba(255, 255, 255, 0.65) !important;
-}
-
-.nav-search input:focus {
-    border-color: var(--color-warm-orange) !important;
-    background: rgba(255, 255, 255, .15) !important;
 }
 
 .nav-search input::placeholder {
@@ -380,19 +412,18 @@ ul {
 .nav-user-btn:focus-visible {
     color: #fff;
     background: rgba(255, 255, 255, .08);
-    outline: none;
 }
 
 .user-dropdown {
     position: absolute;
     top: 120%;
     right: 0;
-    z-index: 1200;
+    z-index: var(--z-dropdown);
     min-width: 170px;
     display: none;
     padding: 8px 0;
     border-radius: var(--radius-sm);
-    background: #fff;
+    background: var(--color-white);
     box-shadow: var(--shadow-md);
 }
 
@@ -436,7 +467,6 @@ ul {
 .nav-cart-btn:focus-visible {
     background: #c45a22;
     transform: translateY(-2px);
-    outline: none;
 }
 
 .cart-count {
@@ -465,7 +495,7 @@ ul {
     border: 0;
     background: transparent;
     cursor: pointer;
-    z-index: 1100;
+    z-index: var(--z-floating);
 }
 
 .nav-toggle .bar {
@@ -520,7 +550,6 @@ ul {
     position: absolute;
     inset: 0;
     background: linear-gradient(to bottom, rgba(27, 22, 18, .70), rgba(27, 22, 18, .95));
-    backdrop-filter: blur(4px);
 }
 
 .hero-content {
@@ -552,7 +581,7 @@ ul {
     font-family: var(--font-heading);
     font-size: clamp(3.5rem, 12vw, 7rem);
     line-height: 1.05;
-    letter-spacing: 2px;
+    letter-spacing: -0.02em;
 }
 
 .hero-tagline {
@@ -781,21 +810,19 @@ ul {
 }
 
 .featured-card,
-.menu-card,
-.review-card {
+.menu-card {
     overflow: hidden;
     border-radius: var(--radius);
-    background: #fff;
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
-    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    background: var(--color-white);
+    box-shadow: var(--shadow-sm);
+    transition: transform .35s cubic-bezier(.4, 0, .2, 1), box-shadow .35s cubic-bezier(.4, 0, .2, 1), border-color .35s cubic-bezier(.4, 0, .2, 1);
     border: 1px solid rgba(0, 0, 0, 0.03);
 }
 
 .featured-card:hover,
-.menu-card:hover,
-.review-card:hover {
+.menu-card:hover {
     transform: translateY(-8px) scale(1.01);
-    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+    box-shadow: var(--shadow-md);
     border-color: rgba(214, 106, 43, 0.2);
 }
 
@@ -877,7 +904,7 @@ ul {
     padding: 8px 18px;
     border: 2px solid transparent;
     border-radius: 50px;
-    background: #fff;
+    background: var(--color-white);
     color: var(--color-gray);
     font-size: .85rem;
     cursor: pointer;
@@ -905,13 +932,13 @@ ul {
     top: calc(100% + 8px);
     left: 0;
     right: 0;
-    background: #fff;
+    background: var(--color-white);
     border-radius: 12px;
     box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
     padding: 8px 0;
     max-height: 400px;
     overflow-y: auto;
-    z-index: 999;
+    z-index: var(--z-dropdown);
     display: none;
     flex-direction: column;
     gap: 4px;
@@ -935,7 +962,6 @@ ul {
 .search-result-item:hover,
 .search-result-item:focus-visible {
     background: #f8f8f8;
-    outline: none;
 }
 
 .search-result-image img,
@@ -954,11 +980,22 @@ ul {
 .search-result-name {
     font-size: 14px;
     font-weight: 500;
-    color: #1B1612;
+    color: var(--color-deep-brown);
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
     flex: 1;
+}
+
+.search-result-item:last-child {
+    border-bottom: 0;
+}
+
+.search-results:empty::after {
+    content: 'No results found';
+    padding: 12px 16px;
+    color: var(--color-gray);
+    font-size: .9rem;
 }
 
 /* ============================================================
@@ -976,13 +1013,27 @@ ul {
     font-size: 3.5rem;
 }
 
+.menu-card {
+    display: flex;
+    flex-direction: column;
+}
+
+.menu-card .card-body {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.menu-card .add-to-cart-btn {
+    margin-top: auto;
+}
+
 .menu-card .card-body .desc {
     display: -webkit-box;
     -webkit-box-orient: vertical;
     -webkit-line-clamp: 2;
     overflow: hidden;
-    min-height: 2.88em;
-    /* Actual height of 2 lines */
+    min-height: calc(2 * 1lh);
     margin: 4px 0 8px;
 }
 
@@ -1007,7 +1058,7 @@ ul {
     padding: 3px 10px;
     border-radius: 20px;
     background: var(--color-muted-gold);
-    color: #fff;
+    color: var(--color-deep-brown);
     font-size: .7rem;
     font-weight: 600;
     text-transform: uppercase;
@@ -1015,10 +1066,12 @@ ul {
 
 .badge.popular {
     background: var(--color-warm-orange);
+    color: #fff;
 }
 
 .badge.chef {
     background: var(--color-deep-brown);
+    color: #fff;
 }
 
 .availability {
@@ -1093,7 +1146,6 @@ ul {
 .favourite-btn:hover,
 .favourite-btn:focus-visible {
     transform: scale(1.08);
-    outline: none;
 }
 
 .favourite-btn.active {
@@ -1278,6 +1330,31 @@ ul {
     border-radius: var(--radius-sm);
     background: var(--color-light-gray);
     cursor: pointer;
+    transition: var(--transition);
+}
+
+.gallery-item::after {
+    content: '⤢';
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    width: 28px;
+    height: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: rgba(0, 0, 0, .55);
+    color: #fff;
+    font-size: .9rem;
+    opacity: 0;
+    transition: opacity .2s ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .gallery-item:hover::after {
+        opacity: 1;
+    }
 }
 
 .gallery-item img {
@@ -1302,12 +1379,16 @@ ul {
 .lightbox {
     position: fixed;
     inset: 0;
-    z-index: 5000;
+    z-index: var(--z-lightbox);
     display: none;
     align-items: center;
     justify-content: center;
     padding: 40px;
     background: rgba(0, 0, 0, .92);
+}
+
+body:has(.lightbox.open) {
+    overflow: hidden;
 }
 
 .lightbox.open {
@@ -1391,6 +1472,9 @@ ul {
 .review-card {
     padding: 20px 24px;
     background: var(--color-cream);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-sm);
+    border: 1px solid rgba(0, 0, 0, 0.03);
 }
 
 .review-header {
@@ -1456,7 +1540,6 @@ ul {
 .booking-form input:focus,
 .booking-form textarea:focus,
 .auth-modal input:focus {
-    outline: none;
     border-color: var(--color-warm-orange);
 }
 
@@ -1468,17 +1551,14 @@ ul {
 .star-rating button {
     border: 0;
     background: transparent;
-    color: var(--color-light-gray);
+    color: #9A8B7D;
     font-size: 2rem;
     line-height: 1;
     cursor: pointer;
 }
 
-.star-rating button.active,
-.star-rating button:hover,
-.star-rating button:focus-visible {
+.star-rating button.active {
     color: var(--color-muted-gold);
-    outline: none;
 }
 
 .form-message {
@@ -1576,6 +1656,7 @@ ul {
     backdrop-filter: none;
     color: var(--color-deep-brown);
     border: 2px solid var(--color-deep-brown);
+    transition: var(--transition);
 }
 
 .booking-confirmation .btn-secondary:hover {
@@ -1633,7 +1714,7 @@ ul {
     padding: 4px 14px;
     border: 1px solid var(--color-light-gray);
     border-radius: 20px;
-    background: #fff;
+    background: var(--color-white);
     font-size: .8rem;
 }
 
@@ -1711,7 +1792,7 @@ ul {
     position: fixed;
     top: 92px;
     right: 24px;
-    z-index: 1100;
+    z-index: var(--z-floating);
     display: none;
     align-items: center;
     gap: 6px;
@@ -1733,11 +1814,11 @@ ul {
 .cart-overlay {
     position: fixed;
     inset: 0;
-    z-index: 1998;
+    z-index: var(--z-cart-overlay);
     background: rgba(27, 22, 18, .48);
     opacity: 0;
     visibility: hidden;
-    transition: .35s;
+    transition: var(--transition);
     backdrop-filter: blur(2px);
 }
 
@@ -1750,20 +1831,22 @@ ul {
     position: fixed;
     top: 0;
     right: 0;
-    z-index: 1999;
+    z-index: var(--z-cart);
     width: min(420px, 92vw);
-    height: 100vh;
+    height: 100dvh;
     display: flex;
     flex-direction: column;
-    background: #fff;
+    background: var(--color-white);
     box-shadow: -12px 0 40px rgba(0, 0, 0, .2);
     transform: translateX(100%);
-    transition: transform .35s;
+    visibility: hidden;
+    transition: transform .35s cubic-bezier(.4, 0, .2, 1), visibility .35s cubic-bezier(.4, 0, .2, 1);
     overflow: hidden;
 }
 
 .cart-panel.open {
     transform: translateX(0);
+    visibility: visible;
 }
 
 .cart-header {
@@ -1893,6 +1976,7 @@ ul {
 .cart-remove-btn {
     width: 28px;
     height: 28px;
+    margin-left: 6px;
     border: 0;
     border-radius: 50%;
     background: transparent;
@@ -1906,7 +1990,7 @@ ul {
 }
 
 .cart-footer {
-    padding: 18px 20px 20px;
+    padding: 18px 20px calc(20px + env(safe-area-inset-bottom));
     border-top: 1px solid var(--color-light-gray);
     box-shadow: 0 -8px 20px rgba(0, 0, 0, .04);
 }
@@ -1946,9 +2030,9 @@ ul {
 
 .cart-tizola-btn {
     margin-top: 10px;
-    background: #2d8f5c;
-    color: #fff;
-    border: 0;
+    background: transparent;
+    color: var(--color-warm-orange);
+    border: 2px solid var(--color-warm-orange);
     padding: 10px 16px;
     border-radius: 50px;
     font-weight: 600;
@@ -1956,7 +2040,8 @@ ul {
 }
 
 .cart-tizola-btn:hover {
-    background: #1f6e47;
+    background: var(--color-warm-orange);
+    color: #fff;
     transform: translateY(-2px);
 }
 
@@ -1968,7 +2053,7 @@ ul {
     position: fixed;
     right: 30px;
     bottom: 30px;
-    z-index: 900;
+    z-index: var(--z-scrolltop);
     width: 48px;
     height: 48px;
     border: 0;
@@ -1991,9 +2076,9 @@ ul {
 
 .toast-container {
     position: fixed;
-    top: 90px;
+    top: 100px;
     right: 24px;
-    z-index: 99999;
+    z-index: var(--z-toast);
     display: flex;
     flex-direction: column;
     gap: 12px;
@@ -2003,8 +2088,8 @@ ul {
 .toast {
     padding: 16px 20px;
     border-radius: var(--radius-sm);
-    background: #fff;
-    box-shadow: var(--shadow-lg);
+    background: var(--color-white);
+    box-shadow: var(--shadow-md);
     border-left: 4px solid var(--color-warm-orange);
     white-space: pre-line;
     animation: slideIn .35s ease;
@@ -2048,7 +2133,7 @@ ul {
 .auth-modal-overlay {
     position: fixed;
     inset: 0;
-    z-index: 9998;
+    z-index: var(--z-auth);
     display: none;
     align-items: center;
     justify-content: center;
@@ -2064,7 +2149,7 @@ ul {
     overflow-y: auto;
     padding: 32px 28px;
     border-radius: var(--radius);
-    background: #fff;
+    background: var(--color-white);
     box-shadow: var(--shadow-lg);
 }
 
@@ -2120,7 +2205,7 @@ ul {
 .my-bookings-section table {
     width: 100%;
     border-collapse: collapse;
-    background: #fff;
+    background: var(--color-white);
     border-radius: var(--radius-sm);
     overflow: hidden;
     box-shadow: var(--shadow-sm);
@@ -2135,23 +2220,20 @@ ul {
 
 .my-bookings-section td {
     padding: 10px 12px;
-    border-bottom: 1px solid #eee;
+    border-bottom: 1px solid var(--color-light-gray);
     text-align: left;
 }
 
 .badge.pending {
-    background: #b5651d;
-    /* Darkened for contrast */
+    background: #8A4B12;
 }
 
 .badge.confirmed {
     background: #1e7a4a;
-    /* Darkened for contrast */
 }
 
 .badge.cancelled {
     background: #a93226;
-    /* Darkened for contrast */
 }
 
 /* ============================================================
@@ -2168,7 +2250,7 @@ ul {
     }
 }
 
-@media (max-width: 900px) {
+@media (max-width: 1100px) {
 
     /* Hides top search on tablets to prevent nav overflow */
     .nav-search {
@@ -2216,7 +2298,7 @@ ul {
         top: 0;
         right: -100%;
         width: 300px;
-        height: 100vh;
+        height: 100dvh;
 
         overflow-y: auto;
 
@@ -2225,17 +2307,19 @@ ul {
         align-items: flex-start;
 
         gap: 18px;
-        padding: 80px 28px 32px;
+        padding: calc(80px + env(safe-area-inset-top)) 28px calc(32px + env(safe-area-inset-bottom));
 
         background: var(--color-deep-brown);
         box-shadow: var(--shadow-lg);
+        visibility: hidden;
 
-        transition: var(--transition);
+        transition: right .35s cubic-bezier(.4, 0, .2, 1), visibility .35s cubic-bezier(.4, 0, .2, 1);
     }
 
     .nav-links.open {
         right: 0;
-        z-index: 1050;
+        visibility: visible;
+        z-index: var(--z-drawer);
     }
 
     body.nav-open {
@@ -2249,12 +2333,12 @@ ul {
     .nav-overlay {
         position: fixed;
         inset: 0;
-        z-index: 1040;
+        z-index: var(--z-overlay);
         background: rgba(27, 22, 18, .48);
         backdrop-filter: blur(2px);
         opacity: 0;
         visibility: hidden;
-        transition: .35s;
+        transition: var(--transition);
     }
 
     .nav-overlay.open {
@@ -2300,14 +2384,12 @@ ul {
         width: 100%;
     }
 
-    .nav-user-btn span {
-        display: inline;
-    }
 
     .cart-floating-btn {
         top: auto;
         right: 16px;
-        bottom: 76px;
+        bottom: calc(76px + env(safe-area-inset-bottom));
+        display: flex;
     }
 
     .hero-title {
@@ -2354,7 +2436,7 @@ ul {
     .toast-container {
         left: 12px;
         right: 12px;
-        top: calc(60px + env(safe-area-inset-top));
+        top: calc(76px + env(safe-area-inset-top));
         max-width: none;
     }
 
@@ -2391,6 +2473,10 @@ ul {
 
     .container {
         padding: 0 16px;
+    }
+
+    .about-features {
+        grid-template-columns: 1fr;
     }
 
     .hero-title {
@@ -2452,12 +2538,12 @@ ul {
     }
 
     .cart-item-actions {
-        gap: 7px;
+        gap: 10px;
     }
 
     .quantity-btn {
-        width: 29px;
-        height: 29px;
+        width: 44px;
+        height: 44px;
     }
 
     .quantity-number {
@@ -2481,6 +2567,11 @@ ul {
 @media (max-width: 320px) {
 
     .menu-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .highlights-grid,
+    .cake-grid {
         grid-template-columns: 1fr;
     }
 
@@ -2531,6 +2622,10 @@ ul {
         animation: none;
         opacity: 1;
     }
+
+    .hero {
+        background-attachment: scroll;
+    }
 }
 
 /* ============================================================
@@ -2539,29 +2634,52 @@ ul {
 
 /* 1. Global Focus States */
 :focus-visible {
-    outline: 2px solid var(--color-warm-orange);
-    outline-offset: 2px;
+    outline: 3px solid var(--color-warm-orange);
+    outline-offset: 3px;
 }
 
-/* 2. Tap Targets (Min 44x44px via pseudo-element expansion) */
+/* 2. Tap Targets (Min 44x44px; no overlapping hitboxes on adjacent/destructive controls) */
 @media (max-width: 768px) {
 
     .favourite-btn,
-    .cart-remove-btn,
-    .quantity-btn,
-    .nav-toggle,
-    .filter-btn {
+    .nav-toggle {
         position: relative;
     }
 
     .favourite-btn::after,
-    .cart-remove-btn::after,
-    .quantity-btn::after,
     .nav-toggle::after {
         content: '';
         position: absolute;
         inset: -12px;
-        /* Expands hitbox invisibly */
+    }
+
+    .cart-remove-btn,
+    .quantity-btn,
+    .cart-close,
+    .auth-modal-close,
+    .lightbox-close,
+    .star-rating button {
+        min-width: 44px;
+        min-height: 44px;
+    }
+
+    .cart-remove-btn {
+        width: 44px;
+        height: 44px;
+    }
+
+    .quantity-btn {
+        width: 44px;
+        height: 44px;
+    }
+
+    .cart-close {
+        width: 44px;
+        height: 44px;
+    }
+
+    .filter-btn {
+        min-height: 44px;
     }
 }
 
@@ -2598,20 +2716,11 @@ ul {
 
 /* 6. Better Star Rating Hover */
 .star-rating:hover button {
-    color: var(--color-light-gray);
-}
-
-.star-rating button:hover,
-.star-rating button:hover~button {
-    color: var(--color-light-gray);
+    color: #9A8B7D;
 }
 
 .star-rating:hover button:hover,
 .star-rating:hover button:hover~button {
-    color: var(--color-muted-gold);
-}
-
-.star-rating button.active {
     color: var(--color-muted-gold);
 }
 
@@ -2623,12 +2732,28 @@ ul {
     }
 }
 
-/* 8. Performance: Content Visibility */
-.menu-section,
-.gallery-section,
-.reviews-section {
-    content-visibility: auto;
-    contain-intrinsic-size: 800px;
+/* 8. Performance: Content Visibility removed — it breaks fixed overlays inside contained sections */
+
+@media (hover: none),
+(pointer: coarse) {
+
+    .btn-primary:hover,
+    .btn-primary:focus-visible,
+    .btn-secondary:hover,
+    .btn-secondary:focus-visible,
+    .btn-order:hover,
+    .btn-order:focus-visible,
+    .highlight-card:hover,
+    .featured-card:hover,
+    .menu-card:hover,
+    .add-to-cart-btn:hover:not(:disabled),
+    .favourite-btn:hover,
+    .favourite-btn:focus-visible,
+    .nav-cart-btn:hover,
+    .nav-cart-btn:focus-visible,
+    .cart-tizola-btn:hover {
+        transform: none !important;
+    }
 }
 
 /* 9. Auth Modal Consistency */
@@ -2636,64 +2761,4 @@ ul {
     display: flex;
 }
 
-/* 10. Elegant Dark Mode (Auto-switches based on user OS) */
-@media (prefers-color-scheme: dark) {
-    :root {
-        --color-cream: #1A1614;
-        --color-deep-brown: #0F0C0A;
-        --color-charcoal: #E8E0D6;
-        --color-light-gray: #332E2A;
-        --color-gray: #A69B91;
-        --color-white: #221E1A;
-    }
-
-    /* Invert specific elements that need it */
-    .nav-links.open {
-        background: #110E0C;
-    }
-
-    .cart-panel,
-    .auth-modal,
-    .user-dropdown,
-    .toast {
-        background: #221E1A;
-        color: #E8E0D6;
-    }
-
-    .menu-card,
-    .featured-card,
-    .review-card,
-    .booking-form-container,
-    .skeleton-card {
-        background: #28231F;
-    }
-
-    .card-body h4,
-    .contact-card h4,
-    .auth-modal h2,
-    .cart-header h2 {
-        color: #fff;
-    }
-
-    .btn-secondary {
-        border-color: rgba(255, 255, 255, .4);
-    }
-
-    .filter-btn,
-    .gallery-tab {
-        background: #221E1A;
-    }
-
-    .filter-btn.active,
-    .gallery-tab.active {
-        background: var(--color-warm-orange);
-    }
-
-    .form-group input,
-    .form-group textarea,
-    .auth-modal input {
-        background: #1A1614;
-        color: #fff;
-        border-color: #332E2A;
-    }
-}
+/* Dark mode removed until tokens are role-based. Auto dark mode caused ~1.1:1 text contrast. */
