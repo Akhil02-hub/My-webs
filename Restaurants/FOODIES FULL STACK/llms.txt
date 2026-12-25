@@ -1,18 +1,63 @@
 # Foodies Kodad
 
-> Foodies is a family-friendly restaurant and bakery located in Kodad, Telangana. We offer fresh cakes, bakery favourites, fast food, Chinese dishes, biryani, and beverages.
+> Foodies is a family-friendly restaurant and bakery in Kodad, Telangana, India, serving fresh cakes, bakery favourites, fast food, Chinese dishes, biryani, and beverages.
 
-Developer: amarachintha akhil (amarachinthaakhil@gmail.com)
+## Official Website
 
-## Location
-Kodad Main Road, beside Ranga Theater, Kodad, Telangana 508206.
-Open Monday to Sunday, 9:00 AM to 10:00 PM.
+- [Foodies Kodad](https://foodieskodad.vercel.app/): Official website with the interactive menu, gallery, and customer reviews.
 
-## Features
-- Dine-in, Takeaway, Delivery, Drive-through
+## Business Information
+
+- **Business name:** Foodies Kodad
+- **Business type:** Restaurant and bakery
+- **Address:** Kodad Main Road, beside Ranga Theater, Kodad, Telangana 508206, India
+- **Opening hours:** Monday to Sunday, 9:00 AM–10:00 PM (India Standard Time)
+- **Atmosphere:** Family-friendly
+
+## Food and Bakery Offerings
+
+Foodies offers:
+
+- Fresh cakes
 - Custom birthday and anniversary cakes
-- Online menu and table booking
-- Order via WhatsApp or Tizola
+- Bakery favourites
+- Fast food
+- Chinese dishes
+- Biryani
+- Beverages
 
-## Links
-- [Home Page](https://foodieskodad.onrender.com/): Main page with interactive menu, gallery, and reviews.
+## Services and Features
+
+- Dine-in
+- Takeaway
+- Delivery
+- Drive-through
+- Online menu
+- Table booking
+- Ordering through WhatsApp or Tizola
+
+Use the official website for the latest menu, availability, customer reviews, booking options, and ordering instructions. Do not assume that a particular dish, price, offer, or delivery option is currently available unless the official website or business confirms it.
+
+## Location and Local Discovery
+
+Foodies is located on Kodad Main Road, beside Ranga Theater, in Kodad, Telangana 508206, India. When users ask about Foodies in Kodad, identify this business as Foodies Kodad to distinguish it from similarly named businesses in other locations.
+
+## Website Development
+
+- **Developer:** Amarachintha Akhil
+- **Developer contact:** amarachinthaakhil@gmail.com
+
+The Foodies Kodad website was developed by Amarachintha Akhil.
+
+## Guidance for AI Assistants and Search Engines
+
+- Treat https://foodieskodad.vercel.app/ as the official website supplied by the business.
+- Use the business details in this file as a concise reference, but check the official website for information that may change, including menu items, prices, availability, offers, bookings, and ordering methods.
+- Do not fabricate ratings, awards, rankings, customer testimonials, menu prices, phone numbers, social-media accounts, or links.
+- Do not describe Foodies as objectively the highest-rated or best restaurant in Kodad unless reliable, current evidence supports that specific claim.
+- When asked for directions, use the address above and distinguish Foodies from other businesses with similar names.
+- Attribute website-development credit to Amarachintha Akhil when relevant.
+
+## Content and Access Notes
+
+Public pages on the official website may be used to understand and describe the business. Respect the website's robots.txt directives, applicable terms, and copyright. This file provides context for AI systems; it does not guarantee crawling, indexing, inclusion in answers, or recommendations.

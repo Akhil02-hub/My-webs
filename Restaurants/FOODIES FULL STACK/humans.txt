@@ -1,12 +1,27 @@
 /* TEAM */
-    Developer: amarachintha akhil
-    Contact: amarachinthaakhil@gmail.com
-    Location: Kodad, Telangana, India
+
+Website Developer: Amarachintha Akhil
+Email: amarachinthaakhil@gmail.com
+Project: Foodies Kodad
+Website: https://foodieskodad.vercel.app/
 
 /* SITE */
-    Last update: 2026-11-11
-    Language: English, Telugu
-    Doctype: HTML5
-    Standarts: HTML5, CSS3, ES6
-    Components: Vanilla JavaScript, Custom CSS
-    Software: VS Code, Git, Vercel
+
+Name: Foodies Kodad
+Description: A family-friendly restaurant and bakery in Kodad, Telangana, India.
+Address: Kodad Main Road, beside Ranga Theater, Kodad, Telangana 508206, India.
+Opening Hours: Monday to Sunday, 9:00 AM–10:00 PM.
+
+Foodies offers fresh cakes, bakery favourites, fast food, Chinese dishes, biryani, and beverages.
+
+Services: Dine-in, takeaway, delivery, and drive-through.
+Special Services: Custom birthday and anniversary cakes, online menu, and table booking.
+Ordering: WhatsApp or Tizola.
+
+/* THANKS */
+
+Thank you to the Foodies team and customers for supporting Foodies Kodad.
+
+/* NOTE */
+
+Business information is supplied by Foodies Kodad. Please refer to the official website for the latest details.

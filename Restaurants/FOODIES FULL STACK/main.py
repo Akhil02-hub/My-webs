@@ -31,11 +31,11 @@ async def google_verification():
 async def sitemap():
     xml = """<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-    <url><loc>https://foodieskodada.onrender.com/</loc><priority>1.0</priority></url>
-    <url><loc>https://foodieskodada.onrender.com/menu</loc><priority>0.9</priority></url>
-    <url><loc>https://foodieskodada.onrender.com/booking</loc><priority>0.8</priority></url>
-    <url><loc>https://foodieskodada.onrender.com/gallery</loc><priority>0.7</priority></url>
-    <url><loc>https://foodieskodada.onrender.com/reviews</loc><priority>0.7</priority></url>
+    <url><loc>https://foodieskodada.vercel.app/</loc><priority>1.0</priority></url>
+    <url><loc>https://foodieskodada.vercel.app/menu</loc><priority>0.9</priority></url>
+    <url><loc>https://foodieskodada.vercel.app/booking</loc><priority>0.8</priority></url>
+    <url><loc>https://foodieskodada.vercel.app/gallery</loc><priority>0.7</priority></url>
+    <url><loc>https://foodieskodada.vercel.app/reviews</loc><priority>0.7</priority></url>
 </urlset>"""
     return Response(content=xml, media_type="application/xml")
 
@@ -43,7 +43,7 @@ async def sitemap():
 async def robots():
     txt = """User-agent: *
 Allow: /
-Sitemap: https://foodieskodada.onrender.com/sitemap.xml"""
+Sitemap: https://foodieskodada.vercel.app/sitemap.xml"""
     return PlainTextResponse(txt)
 
 IS_PRODUCTION = os.getenv("ENVIRONMENT", "development").strip().lower() == "production"

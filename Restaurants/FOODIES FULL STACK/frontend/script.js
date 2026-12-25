@@ -6,6 +6,13 @@
 const API_BASE = '/api';
 const MAX_CART_QUANTITY = 99;
 
+const CONFIG = {
+    phone: '919951000029',
+    whatsapp: '919951000029',
+    tizolaFallback: 'https://tizola.in/share/foodies2/5680',
+    mapsUrl: 'https://maps.google.com/maps?q=Kodad+Main+Road+beside+Ranga+Theater+Kodad+Telangana'
+};
+
 let allMenuItems = [];
 const menuItemCache = new Map();
 let menuRequestController = null;
@@ -27,7 +34,7 @@ let myBookingsLink, myFavouritesLink, logoutLink;
 
 let orderNowBtn, heroOrderNow, askFoodiesBtn;
 
-let whatsappNumber = '919951000029';
+let whatsappNumber = CONFIG.whatsapp;
 
 // ============================================================
 // DOM READY
@@ -66,7 +73,7 @@ document.addEventListener('DOMContentLoaded', () => {
         })
         .then(data => {
             whatsappNumber = String(
-                data.number || '919951000029'
+                data.number || CONFIG.whatsapp
             ).replace(/\D/g, '');
 
             updateWhatsAppLinks();
@@ -249,23 +256,22 @@ function setupSmoothAnchors() {
 
 function updateWhatsAppLinks() {
 
-    const links = document.querySelectorAll(
-        '#whatsappBookingLink, ' +
-        '#contactWhatsAppLink, ' +
-        '#footerWhatsAppLink'
+    const waUrl = `https://wa.me/${whatsappNumber}`;
+
+    const waLinks = document.querySelectorAll(
+        '#whatsappBookingLink, #footerWhatsAppLink'
     );
 
-    const waUrl =
-        `https://wa.me/${whatsappNumber}`;
-
-    links.forEach(el => {
-
+    waLinks.forEach(el => {
         el.href = waUrl;
-
-        el.textContent =
-            formatPhoneNumber(whatsappNumber);
-
+        el.textContent = formatPhoneNumber(whatsappNumber);
     });
+
+    const phoneLink = document.getElementById('contactWhatsAppLink');
+    if (phoneLink) {
+        phoneLink.href = `tel:+${whatsappNumber}`;
+        phoneLink.textContent = formatPhoneNumber(whatsappNumber);
+    }
 }
 
 function formatPhoneNumber(num) {
@@ -711,7 +717,7 @@ function renderCart() {
 
         cartItems.innerHTML = `
             <div class="cart-empty">
-                <span>🛒</span>
+                <span><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-cart"></use></svg></span>
                 <p>Your cart is empty</p>
                 <small>Add dishes from the menu</small>
             </div>
@@ -788,7 +794,7 @@ function renderCart() {
                         data-id="${id}"
                         aria-label="Remove ${escapeHtml(item.name)}"
                     >
-                        ✕
+                        <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-close"></use></svg>
                     </button>
 
                 </div>
@@ -1038,7 +1044,7 @@ async function orderCart() {
 
     msg +=
         `Total: ₹${formatMoney(total)}\n\n` +
-        'Please confirm my order. From your official webiste - https://foodieskodad.vercel.app';
+        'Please confirm my order. From your official website - https://foodieskodad.vercel.app';
 
     const shouldSend = confirm(
         'Send order via WhatsApp? Your cart will be cleared after ordering.'
@@ -1120,7 +1126,7 @@ function imageHtml(source, alt) {
             class="image-fallback"
             aria-hidden="true"
         >
-            🍽️
+            <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-utensils"></use></svg>
         </span>
     `;
 }
@@ -2428,10 +2434,10 @@ function updateFavouriteUI() {
             const isFav =
                 favouriteIds.includes(id);
 
-            btn.textContent =
+            btn.innerHTML =
                 isFav
-                    ? '❤️'
-                    : '🤍';
+                    ? '<svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-heart"></use></svg>'
+                    : '<svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-heart-outline"></use></svg>';
 
             btn.classList.toggle(
                 'active',
@@ -2744,7 +2750,7 @@ async function redirectToTizola() {
     } catch {
 
         win.location.href =
-            'https://tizola.in/share/foodies2/5680';
+            CONFIG.tizolaFallback;
 
     }
 }
@@ -2964,10 +2970,9 @@ function renderMenuItemCard(item) {
 
     cacheMenuItems([item]);
 
-    const vegIcon =
-        Number(item.veg)
-            ? '🟢'
-            : '🔴';
+    const vegIcon = Number(item.veg)
+        ? '<svg class="icon icon-veg" aria-hidden="true" focusable="false"><use href="#icon-veg"></use></svg>'
+        : '<svg class="icon icon-nonveg" aria-hidden="true" focusable="false"><use href="#icon-nonveg"></use></svg>';
 
     const availabilityClass =
         Number(item.available)
@@ -3035,7 +3040,9 @@ function renderMenuItemCard(item) {
                     aria-label="Toggle ${escapeHtml(item.name)} favourite"
                     aria-pressed="${isFav}"
                 >
-                    ${isFav ? '❤️' : '🤍'}
+                    ${isFav
+            ? '<svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-heart"></use></svg>'
+            : '<svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-heart-outline"></use></svg>'}
                 </button>
 
             </div>
@@ -3048,8 +3055,8 @@ function renderMenuItemCard(item) {
 
                 <div class="desc">
                     ${escapeHtml(
-            item.description || ''
-        )}
+                item.description || ''
+            )}
                 </div>
 
                 <div class="card-footer">
@@ -3073,7 +3080,7 @@ function renderMenuItemCard(item) {
                     data-id="${escapeHtml(item.id)}"
                     ${!Number(item.available) ? 'disabled' : ''}
                 >
-                    🛒 Add to Cart
+                    <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-cart"></use></svg>Add to Cart
                 </button>
 
             </div>
@@ -3082,38 +3089,27 @@ function renderMenuItemCard(item) {
     `;
 }
 
-function attachFavouriteHandlers(
-    container
-) {
-    container.addEventListener('click', (e) => {
-        const btn = e.target.closest('.add-to-cart-btn');
-        if (btn && !btn.disabled) {
-            addMenuItemToCart(btn.dataset.id);
-        }
-    });
+function attachFavouriteHandlers(container) {
+    if (!container) return;
 
-    container
-        .querySelectorAll(
-            '.favourite-btn'
-        )
-        .forEach(btn => {
-
-            btn.addEventListener(
-                'click',
-                e => {
-
-                    e.stopPropagation();
-
-                    toggleFavourite(
-                        Number(
-                            btn.dataset.id
-                        )
-                    );
-
-                }
-            );
-
+    if (!container.dataset.cartHandlerAttached) {
+        container.dataset.cartHandlerAttached = 'true';
+        container.addEventListener('click', (e) => {
+            const btn = e.target.closest('.add-to-cart-btn');
+            if (btn && !btn.disabled) {
+                addMenuItemToCart(btn.dataset.id);
+            }
         });
+    }
+
+    container.querySelectorAll('.favourite-btn').forEach(btn => {
+        if (btn.dataset.favHandlerAttached) return;
+        btn.dataset.favHandlerAttached = 'true';
+        btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            toggleFavourite(Number(btn.dataset.id));
+        });
+    });
 }
 
 function renderSearchResults(query) {
@@ -3142,25 +3138,17 @@ function renderSearchResults(query) {
     if (!matches.length) {
         results.innerHTML = `
             <div class="search-no-results">
-                <p style="margin: 0 0 10px 0;">No items found for "<strong>${escapeHtml(search)}</strong>"</p>
-                <button 
-                    type="button" 
-                    class="btn btn-primary" 
-                    id="searchRequestBtn" 
-                    style="padding: 8px 20px; font-size: 14px; border-radius: 6px; cursor: pointer;"
-                >
-                    🙋 Ask Foodies to Make It
+                <p>No items found for "<strong>${escapeHtml(search)}</strong>"</p>
+                <button type="button" class="btn btn-primary btn-small" id="searchRequestBtn">
+                    <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-ask"></use></svg>Ask Foodies to Make It
                 </button>
             </div>
         `;
-        results.style.display = 'block';
+        results.style.display = 'flex';
 
-        // Attach click handler to the new button
         const requestBtn = document.getElementById('searchRequestBtn');
         if (requestBtn) {
-            requestBtn.addEventListener('click', function () {
-                submitItemRequest(search);
-            });
+            requestBtn.addEventListener('click', () => submitItemRequest(search));
         }
         return;
     }
@@ -3189,7 +3177,7 @@ function renderSearchResults(query) {
 
         `).join('');
 
-    results.style.display = 'block';
+    results.style.display = 'flex';
 
     results
         .querySelectorAll('.search-result-item')
@@ -3258,15 +3246,14 @@ function setupMenuFilters() {
             () => {
 
                 filterBtns.forEach(
-                    b =>
-                        b.classList.remove(
-                            'active'
-                        )
+                    b => {
+                        b.classList.remove('active');
+                        b.setAttribute('aria-pressed', 'false');
+                    }
                 );
 
-                btn.classList.add(
-                    'active'
-                );
+                btn.classList.add('active');
+                btn.setAttribute('aria-pressed', 'true');
 
                 currentCategory =
                     btn.dataset.category ||
@@ -3688,12 +3675,9 @@ function setupReviewForm() {
 
                 stars.forEach(s => {
 
-                    s.classList.toggle(
-                        'active',
-                        Number(
-                            s.dataset.value
-                        ) <= val
-                    );
+                    const active = Number(s.dataset.value) <= val;
+                    s.classList.toggle('active', active);
+                    s.setAttribute('aria-pressed', String(active));
 
                 });
 
@@ -4601,19 +4585,13 @@ function setupGallery() {
                                 )
                                 ];
 
+                            if (!item || !isSafeImageSource(item.image)) return;
+
                             const safeIndex =
-                                currentImages.indexOf(
-                                    item?.image
-                                );
+                                currentImages.indexOf(item.image);
 
-                            if (
-                                safeIndex >= 0
-                            ) {
-
-                                openLightbox(
-                                    safeIndex
-                                );
-
+                            if (safeIndex >= 0) {
+                                openLightbox(safeIndex);
                             }
 
                         }
@@ -4651,15 +4629,14 @@ function setupGallery() {
                             '.gallery-tab'
                         )
                         .forEach(
-                            t =>
-                                t.classList.remove(
-                                    'active'
-                                )
+                            t => {
+                                t.classList.remove('active');
+                                t.setAttribute('aria-selected', 'false');
+                            }
                         );
 
-                    tab.classList.add(
-                        'active'
-                    );
+                    tab.classList.add('active');
+                    tab.setAttribute('aria-selected', 'true');
 
                     renderGallery(
                         tab.dataset.category ||

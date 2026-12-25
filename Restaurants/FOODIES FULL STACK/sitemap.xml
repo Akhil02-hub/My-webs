@@ -1,27 +1,27 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
    <url>
-      <loc>https://foodieskodada.onrender.com/</loc>
+      <loc>https://foodieskodada.vercel.app/</loc>
       <changefreq>weekly</changefreq>
       <priority>1.0</priority>
    </url>
    <url>
-      <loc>https://foodieskodada.onrender.com/menu</loc>
+      <loc>https://foodieskodada.vercel.app/menu</loc>
       <changefreq>weekly</changefreq>
       <priority>0.9</priority>
    </url>
    <url>
-      <loc>https://foodieskodada.onrender.com/booking</loc>
+      <loc>https://foodieskodada.vercel.app/booking</loc>
       <changefreq>monthly</changefreq>
       <priority>0.8</priority>
    </url>
    <url>
-      <loc>https://foodieskodada.onrender.com/gallery</loc>
+      <loc>https://foodieskodada.vercel.app/gallery</loc>
       <changefreq>monthly</changefreq>
       <priority>0.7</priority>
    </url>
    <url>
-      <loc>https://foodieskodada.onrender.com/reviews</loc>
+      <loc>https://foodieskodada.vercel.app/reviews</loc>
       <changefreq>weekly</changefreq>
       <priority>0.7</priority>
    </url>

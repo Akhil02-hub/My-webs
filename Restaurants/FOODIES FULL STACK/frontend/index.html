@@ -3,7 +3,7 @@
 
 <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 
     <meta name="description"
         content="Foodies in Kodad offers fresh cakes, bakery favourites, fast food, Chinese dishes, biryani and more. Visit us on Kodad Main Road beside Ranga Theater." />
@@ -14,15 +14,17 @@
     <meta name="theme-color" content="#1B1612" />
 
     <!-- Canonical URL -->
-    <link rel="canonical" href="https://foodieskodada.onrender.com/" />
+    <link rel="canonical" href="https://foodieskodada.vercel.app/" />
 
     <!-- Open Graph / Facebook / WhatsApp -->
-    <meta property="og:type" content="restaurant" />
-    <meta property="og:url" content="https://foodieskodada.onrender.com/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Foodies Kodad" />
+    <meta property="og:url" content="https://foodieskodada.vercel.app/" />
     <meta property="og:title" content="Foodies | Bakery, Cakes & Fast Food in Kodad" />
     <meta property="og:description"
         content="Fresh cakes, bakery favourites, fast food, Chinese dishes, biryani and more. Located at Kodad Main Road." />
-    <meta property="og:image" content="https://foodieskodad.com/og-image.jpg" />
+    <meta property="og:image" content="https://foodieskodada.vercel.app/og-image.jpg" />
+    <meta property="og:image:alt" content="Foodies bakery, cakes and fast food in Kodad" />
 
     <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image" />
@@ -33,26 +35,29 @@
 
     <title>Foodies | Bakery, Cakes & Fast Food in Kodad</title>
 
-    <!-- Standard Favicons -->
-    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
-    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
-    <link rel="icon" type="image/x-icon" href="/favicon.ico">
-
-    <!-- Apple iOS (iPhone/iPad) -->
-    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
-
-    <!-- Android & PWA -->
-    <link rel="manifest" href="/site.webmanifest">
-    <link type="text/plain" rel="author" href="/humans.txt" />
-    <link rel="llms" href="/llms.txt" />
-
-    <!-- Windows Metro Tile -->
+    <!-- =========================================================
+         FAVICONS — full inline SVG data-URI set (no external files)
+         ========================================================= -->
+    <link rel="icon" type="image/svg+xml" sizes="any"
+        href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231B1612'/%3E%3Cg fill='none' stroke='%23C99A52' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14 34h36a18 18 0 0 1-36 0z'/%3E%3Cpath d='M24 24c0-5 5-6 5-11'/%3E%3Cpath d='M35 24c0-5 5-6 5-11'/%3E%3C/g%3E%3C/svg%3E" />
+    <link rel="icon" type="image/svg+xml" sizes="16x16"
+        href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231B1612'/%3E%3Cg fill='none' stroke='%23C99A52' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14 34h36a18 18 0 0 1-36 0z'/%3E%3Cpath d='M24 24c0-5 5-6 5-11'/%3E%3Cpath d='M35 24c0-5 5-6 5-11'/%3E%3C/g%3E%3C/svg%3E" />
+    <link rel="icon" type="image/svg+xml" sizes="32x32"
+        href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231B1612'/%3E%3Cg fill='none' stroke='%23C99A52' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14 34h36a18 18 0 0 1-36 0z'/%3E%3Cpath d='M24 24c0-5 5-6 5-11'/%3E%3Cpath d='M35 24c0-5 5-6 5-11'/%3E%3C/g%3E%3C/svg%3E" />
+    <link rel="icon" type="image/svg+xml" sizes="48x48"
+        href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231B1612'/%3E%3Cg fill='none' stroke='%23C99A52' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14 34h36a18 18 0 0 1-36 0z'/%3E%3Cpath d='M24 24c0-5 5-6 5-11'/%3E%3Cpath d='M35 24c0-5 5-6 5-11'/%3E%3C/g%3E%3C/svg%3E" />
+    <link rel="icon" type="image/svg+xml" sizes="192x192"
+        href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231B1612'/%3E%3Cg fill='none' stroke='%23C99A52' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14 34h36a18 18 0 0 1-36 0z'/%3E%3Cpath d='M24 24c0-5 5-6 5-11'/%3E%3Cpath d='M35 24c0-5 5-6 5-11'/%3E%3C/g%3E%3C/svg%3E" />
+    <link rel="icon" type="image/svg+xml" sizes="512x512"
+        href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231B1612'/%3E%3Cg fill='none' stroke='%23C99A52' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14 34h36a18 18 0 0 1-36 0z'/%3E%3Cpath d='M24 24c0-5 5-6 5-11'/%3E%3Cpath d='M35 24c0-5 5-6 5-11'/%3E%3C/g%3E%3C/svg%3E" />
+    <link rel="apple-touch-icon" sizes="180x180"
+        href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231B1612'/%3E%3Cg fill='none' stroke='%23C99A52' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14 34h36a18 18 0 0 1-36 0z'/%3E%3Cpath d='M24 24c0-5 5-6 5-11'/%3E%3Cpath d='M35 24c0-5 5-6 5-11'/%3E%3C/g%3E%3C/svg%3E" />
+    <link rel="mask-icon"
+        href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cg fill='none' stroke='%23000000' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14 34h36a18 18 0 0 1-36 0z'/%3E%3Cpath d='M24 24c0-5 5-6 5-11'/%3E%3Cpath d='M35 24c0-5 5-6 5-11'/%3E%3C/g%3E%3C/svg%3E"
+        color="#1B1612" />
     <meta name="msapplication-TileColor" content="#1B1612">
-    <meta name="msapplication-config" content="/browserconfig.xml">
-
-    <!-- Fallback SVG (Modern Browsers) -->
-    <link rel="icon"
-        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍽️</text></svg>" />
+    <link rel="manifest"
+        href='data:application/manifest+json,%7B%22name%22:%22Foodies%20Kodad%22,%22short_name%22:%22Foodies%22,%22description%22:%22Bakery,%20Cakes%20%26%20Fast%20Food%20in%20Kodad%22,%22start_url%22:%22/%22,%22display%22:%22standalone%22,%22background_color%22:%22%231B1612%22,%22theme_color%22:%22%231B1612%22%7D' />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -61,7 +66,301 @@
         href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500;600;700&display=swap"
         rel="stylesheet" />
 
+    <link rel="preload" as="image"
+        href="https://images.unsplash.com/photo-1504674900247-0877df9cc836?q=80&amp;w=1934&amp;auto=format&amp;fit=crop"
+        fetchpriority="high" />
+    <link rel="preload" as="image"
+        href="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?q=80&amp;w=1934&amp;auto=format&amp;fit=crop" />
+    <link rel="preload" as="image"
+        href="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?q=80&amp;w=1934&amp;auto=format&amp;fit=crop" />
+    <link rel="preload" as="image"
+        href="https://images.unsplash.com/photo-1567620905732-2d1ec7ab7445?q=80&amp;w=1934&amp;auto=format&amp;fit=crop" />
+    <link rel="preload" as="image"
+        href="https://images.unsplash.com/photo-1585032226651-759b368d7246?q=80&amp;w=1934&amp;auto=format&amp;fit=crop" />
+
     <link rel="stylesheet" href="style.css" />
+
+    <style>
+        .skip-link {
+            position: absolute;
+            left: -9999px;
+            top: 0;
+            z-index: 10001;
+            padding: 12px 20px;
+            background: var(--color-deep-brown);
+            color: #fff;
+            border-radius: 0 0 8px 0;
+        }
+
+        .skip-link:focus {
+            left: 0;
+        }
+
+        .hero-kicker {
+            display: block;
+            margin-top: 16px;
+            color: var(--color-muted-gold);
+            font-family: var(--font-body);
+            font-size: clamp(0.9rem, 2.5vw, 1.2rem);
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 4px;
+            font-size: .9rem;
+            font-weight: 500;
+        }
+
+        .faq-section {
+            padding: 60px 0;
+            background: var(--color-white);
+        }
+
+        .faq-list {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .faq-item {
+            margin-bottom: 16px;
+            padding: 16px;
+            border-radius: 8px;
+            background: var(--color-cream);
+        }
+
+        .faq-question {
+            color: var(--color-deep-brown);
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .faq-answer {
+            margin-top: 12px;
+            color: var(--color-gray);
+        }
+
+        .menu-search {
+            margin: 0 0 20px;
+        }
+
+        .menu-search input {
+            width: 100%;
+            padding: 10px 14px;
+            border: 2px solid var(--color-light-gray);
+            border-radius: var(--radius-sm);
+            background: var(--color-white);
+        }
+
+        .menu-search input:focus {
+            border-color: var(--color-warm-orange);
+        }
+
+        .menu-error {
+            padding: 24px;
+            border: 1px solid var(--color-error);
+            border-radius: var(--radius-sm);
+            background: rgba(192, 57, 43, .08);
+            color: var(--color-error);
+            text-align: center;
+        }
+
+        .empty-state {
+            grid-column: 1 / -1;
+            padding: 24px;
+            color: var(--color-gray);
+            text-align: center;
+        }
+
+        .cake-cta {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 12px;
+        }
+
+        .map-embed {
+            width: 100%;
+            height: 260px;
+            margin-bottom: 12px;
+            border: 0;
+            border-radius: var(--radius-sm);
+        }
+
+        .dev-link {
+            color: inherit;
+            text-decoration: underline;
+        }
+
+        .user-dropdown button {
+            display: block;
+            width: 100%;
+            padding: 9px 18px;
+            border: 0;
+            background: transparent;
+            color: var(--color-charcoal);
+            font: inherit;
+            text-align: left;
+            cursor: pointer;
+        }
+
+        .user-dropdown button:hover {
+            background: var(--color-cream);
+        }
+
+        .svg-sprite {
+            position: absolute;
+            width: 0;
+            height: 0;
+            overflow: hidden;
+        }
+
+        .icon {
+            width: 1em;
+            height: 1em;
+            display: inline-block;
+            vertical-align: -0.15em;
+            flex-shrink: 0;
+        }
+
+        .btn .icon,
+        .footer-admin-link .icon {
+            margin-right: 6px;
+        }
+
+        .confirmation-icon .icon {
+            width: 2.2rem;
+            height: 2.2rem;
+        }
+
+        .cart-close,
+        .auth-modal-close,
+        .lightbox-close,
+        .lightbox-prev,
+        .lightbox-next,
+        .scroll-top {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .veg-badge .icon-veg {
+            color: #1F6E47;
+        }
+
+        .veg-badge .icon-nonveg {
+            color: #C0392B;
+        }
+
+        .favourite-btn .icon {
+            width: 15px;
+            height: 15px;
+        }
+
+        .star-rating button .icon {
+            width: 1.9rem;
+            height: 1.9rem;
+        }
+
+        .review-stars .icon,
+        .rating-stars .icon {
+            width: 1.05em;
+            height: 1.05em;
+        }
+
+        .review-stars .star-empty,
+        .rating-stars .star-empty {
+            opacity: .3;
+        }
+
+        /* =========================================================
+           HERO AUTO-SWIPING BACKGROUND
+           5 food images · swipe right · advance every 2 seconds
+           ========================================================= */
+
+        .hero {
+            background: var(--color-deep-brown);
+            background-attachment: scroll;
+        }
+
+        .hero-slides {
+            position: absolute;
+            inset: 0;
+            overflow: hidden;
+            z-index: 0;
+        }
+
+        .hero-slide {
+            position: absolute;
+            inset: 0;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            animation: heroSlide 10s linear infinite;
+        }
+
+        .hero-slide:nth-child(1) {
+            animation-delay: 0s;
+            background-image: url('https://images.unsplash.com/photo-1504674900247-0877df9cc836?q=80&w=1934&auto=format&fit=crop');
+        }
+
+        .hero-slide:nth-child(2) {
+            animation-delay: -8s;
+            background-image: url('https://images.unsplash.com/photo-1546069901-ba9599a7e63c?q=80&w=1934&auto=format&fit=crop');
+        }
+
+        .hero-slide:nth-child(3) {
+            animation-delay: -6s;
+            background-image: url('https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?q=80&w=1934&auto=format&fit=crop');
+        }
+
+        .hero-slide:nth-child(4) {
+            animation-delay: -4s;
+            background-image: url('https://images.unsplash.com/photo-1567620905732-2d1ec7ab7445?q=80&w=1934&auto=format&fit=crop');
+        }
+
+        .hero-slide:nth-child(5) {
+            animation-delay: -2s;
+            background-image: url('https://images.unsplash.com/photo-1585032226651-759b368d7246?q=80&w=1934&auto=format&fit=crop');
+        }
+
+        /* 10s cycle ÷ 5 images = 2s per image.
+           Slide enters from LEFT and exits RIGHT → swipe right.
+           To reverse direction, swap -100% and 100%. */
+        @keyframes heroSlide {
+            0% {
+                transform: translateX(-100%);
+            }
+
+            4% {
+                transform: translateX(0);
+            }
+
+            20% {
+                transform: translateX(0);
+            }
+
+            24% {
+                transform: translateX(100%);
+            }
+
+            100% {
+                transform: translateX(100%);
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .hero-slide {
+                animation: none;
+                transform: none;
+            }
+
+            .hero-slide:nth-child(n+2) {
+                display: none;
+            }
+        }
+    </style>
 
     <!-- Structured Data (JSON-LD) for Local Business SEO -->
     <script type="application/ld+json">
@@ -69,9 +368,9 @@
       "@context": "https://schema.org",
       "@type": "Restaurant",
       "name": "Foodies",
-      "image": "https://foodieskodada.onrender.com/og-image.jpg",
-      "@id": "https://foodieskodada.onrender.com/",
-      "url": "https://foodieskodada.onrender.com/",
+      "image": "https://foodieskodada.vercel.app/og-image.jpg",
+      "@id": "https://foodieskodada.vercel.app/",
+      "url": "https://foodieskodada.vercel.app/",
       "telephone": "+919951000029",
       "address": {
         "@type": "PostalAddress",
@@ -82,10 +381,11 @@
         "addressCountry": "IN"
       },
       "servesCuisine": ["Bakery", "Fast Food", "Chinese", "Biryani"],
-      "priceRange": "$",
+      "priceRange": "₹",
+      "acceptsReservations": "True",
       "hasMenu": {
         "@type": "Menu",
-        "url": "https://foodieskodada.onrender.com/menu"
+        "url": "https://foodieskodada.vercel.app/#menu"
       },
       "openingHoursSpecification": {
         "@type": "OpeningHoursSpecification",
@@ -101,9 +401,189 @@
       }
     }
     </script>
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Where is Foodies located in Kodad?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Foodies is located at Kodad Main Road, beside Ranga Theater, Kodad, Telangana 508206."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does Foodies Kodad deliver?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes! You can order online via Tizola, or call us directly for takeaway and delivery options."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What are Foodies Kodad timings?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "We are open Monday to Sunday, from 9:00 AM to 10:00 PM."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I order custom birthday cakes in Kodad?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, we specialize in custom cakes for birthdays, anniversaries, and special occasions. Contact us via WhatsApp to place an order."
+          }
+        }
+      ]
+    }
+    </script>
 </head>
 
 <body>
+
+    <svg xmlns="http://www.w3.org/2000/svg" class="svg-sprite" aria-hidden="true" focusable="false">
+        <symbol id="icon-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+            stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="7"></circle>
+            <path d="M20 20l-3.6-3.6"></path>
+        </symbol>
+        <symbol id="icon-user" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+            stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="8" r="4"></circle>
+            <path d="M4 21v-1.5A4.5 4.5 0 0 1 8.5 15h7a4.5 4.5 0 0 1 4.5 4.5V21"></path>
+        </symbol>
+        <symbol id="icon-cart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 4h2.2l2.3 10.6a2 2 0 0 0 2 1.6h7.5a2 2 0 0 0 2-1.6L20.8 8H6.2"></path>
+            <circle cx="10" cy="20" r="1.5"></circle>
+            <circle cx="17" cy="20" r="1.5"></circle>
+        </symbol>
+        <symbol id="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 6l12 12M18 6L6 18"></path>
+        </symbol>
+        <symbol id="icon-chevron-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14.5 5L7.5 12l7 7"></path>
+        </symbol>
+        <symbol id="icon-chevron-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9.5 5l7 7-7 7"></path>
+        </symbol>
+        <symbol id="icon-arrow-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 19V5"></path>
+            <path d="M5.5 11.5L12 5l6.5 6.5"></path>
+        </symbol>
+        <symbol id="icon-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 12.5l4.2 4.2L19 7"></path>
+        </symbol>
+        <symbol id="icon-utensils" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 12h16a8 8 0 0 1-16 0z"></path>
+            <path d="M9 8.5c0-1.6 1.6-1.9 1.6-3.5"></path>
+            <path d="M14 8.5c0-1.6 1.6-1.9 1.6-3.5"></path>
+        </symbol>
+        <symbol id="icon-cake" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 20h16"></path>
+            <path d="M5.5 20v-5.5A3.5 3.5 0 0 1 9 11h6a3.5 3.5 0 0 1 3.5 3.5V20"></path>
+            <path d="M9 11V8.5"></path>
+            <path d="M12 11V8"></path>
+            <path d="M15 11V8.5"></path>
+        </symbol>
+        <symbol id="icon-family" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+            stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="9" cy="8" r="3.4"></circle>
+            <path d="M2.8 20v-1.4A4.6 4.6 0 0 1 7.4 14h3.2a4.6 4.6 0 0 1 4.6 4.6V20"></path>
+            <path d="M16.5 5.2a3.4 3.4 0 0 1 0 5.6"></path>
+            <path d="M21.2 20v-1.4a4.6 4.6 0 0 0-3.3-4.4"></path>
+        </symbol>
+        <symbol id="icon-bakery" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 12.5A3.5 3.5 0 0 1 7.5 9h9A3.5 3.5 0 0 1 20 12.5V15a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3v-2.5z"></path>
+            <path d="M9 9v9"></path>
+            <path d="M15 9v9"></path>
+        </symbol>
+        <symbol id="icon-truck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 7h9v9H3z"></path>
+            <path d="M12 10.5h4.2L19.5 14v2H12z"></path>
+            <circle cx="7" cy="18.5" r="1.8"></circle>
+            <circle cx="17" cy="18.5" r="1.8"></circle>
+        </symbol>
+        <symbol id="icon-whatsapp" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20.5 11.8a8 8 0 0 1-11.7 7.1L4 20l1.2-4.4A8 8 0 1 1 20.5 11.8z"></path>
+            <path d="M9 11.5h6"></path>
+            <path d="M9 8.8h4"></path>
+        </symbol>
+        <symbol id="icon-map-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 21s7-6.4 7-11a7 7 0 1 0-14 0c0 4.6 7 11 7 11z"></path>
+            <circle cx="12" cy="10" r="2.6"></circle>
+        </symbol>
+        <symbol id="icon-settings" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+            stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path
+                d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z">
+            </path>
+        </symbol>
+        <symbol id="icon-heart" viewBox="0 0 24 24" fill="none" stroke="none">
+            <path d="M12 20.3s-7.3-4.4-7.3-9.3A4.3 4.3 0 0 1 12 8.1a4.3 4.3 0 0 1 7.3 2.9c0 4.9-7.3 9.3-7.3 9.3z"
+                fill="currentColor"></path>
+        </symbol>
+        <symbol id="icon-heart-outline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 20.3s-7.3-4.4-7.3-9.3A4.3 4.3 0 0 1 12 8.1a4.3 4.3 0 0 1 7.3 2.9c0 4.9-7.3 9.3-7.3 9.3z">
+            </path>
+        </symbol>
+        <symbol id="icon-sparkles" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path d="M11 3l1.7 4.6L17.3 9.3l-4.6 1.7L11 15.6 9.3 11 4.7 9.3 9.3 7.6 11 3z"></path>
+            <path d="M18 14l.9 2.4 2.4.9-2.4.9-.9 2.4-.9-2.4-2.4-.9 2.4-.9.9-2.4z"></path>
+        </symbol>
+        <symbol id="icon-ring" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+            stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="15" r="5"></circle>
+            <path d="M9 9.6l3-4.1 3 4.1-3 3.2-3-3.2z"></path>
+        </symbol>
+        <symbol id="icon-cupcake" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6.5 12h11l-1.4 6.3a2 2 0 0 1-2 1.7H9.9a2 2 0 0 1-2-1.7L6.5 12z"></path>
+            <path d="M8.2 12a3.8 3.8 0 0 1 7.6 0"></path>
+            <path d="M12 6.2v1.6"></path>
+        </symbol>
+        <symbol id="icon-ask" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20.5 11.6a8 8 0 0 1-11.6 7.2L4 20l1.2-4.4a8 8 0 1 1 15.3-4z"></path>
+            <path d="M12 8.6v6"></path>
+            <path d="M9 11.6h6"></path>
+        </symbol>
+        <symbol id="icon-veg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <rect x="4" y="4" width="16" height="16" rx="2.5"></rect>
+            <circle cx="12" cy="12" r="4" fill="currentColor" stroke="none"></circle>
+        </symbol>
+        <symbol id="icon-nonveg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <rect x="4" y="4" width="16" height="16" rx="2.5"></rect>
+            <path d="M12 7.5l5 9H7l5-9z" fill="currentColor" stroke="none"></path>
+        </symbol>
+        <symbol id="icon-star" viewBox="0 0 24 24" fill="none" stroke="none">
+            <path d="M12 3.6l2.6 5.3 5.9.9-4.25 4.15 1 5.85L12 17l-5.25 2.8 1-5.85L3.5 9.8l5.9-.9L12 3.6z"
+                fill="currentColor"></path>
+        </symbol>
+        <symbol id="icon-star-outline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3.6l2.6 5.3 5.9.9-4.25 4.15 1 5.85L12 17l-5.25 2.8 1-5.85L3.5 9.8l5.9-.9L12 3.6z"></path>
+        </symbol>
+    </svg>
 
     <a href="#main" class="skip-link">Skip to content</a>
 
@@ -111,8 +591,8 @@
          LOADING SCREEN
          ========================================================= -->
 
-    <div id="loading-screen" aria-hidden="true">
-        <div class="loader-spinner"></div>
+    <div id="loading-screen" role="status" aria-live="polite">
+        <div class="loader-spinner" aria-hidden="true"></div>
         <p>Loading Foodies...</p>
     </div>
 
@@ -139,12 +619,12 @@
 
                 <!-- Menu -->
                 <li>
-                    <a href="/menu">Menu</a>
+                    <a href="#menu">Menu</a>
                 </li>
 
                 <!-- Booking -->
                 <li class="nav-cta">
-                    <a href="/booking" class="btn btn-primary btn-small">
+                    <a href="#booking" class="btn btn-primary btn-small">
                         Book a Table
                     </a>
                 </li>
@@ -152,11 +632,15 @@
                 <!-- SEARCH BAR -->
                 <li class="nav-search">
                     <input type="search" id="menuSearch" placeholder="Search dishes..." aria-label="Search menu"
-                        autocomplete="off" />
+                        autocomplete="off" role="combobox" aria-controls="searchResults" aria-expanded="false"
+                        aria-autocomplete="list" />
 
-                    <span class="search-icon" aria-hidden="true">🔍</span>
+                    <span class="search-icon" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false">
+                            <use href="#icon-search"></use>
+                        </svg></span>
 
-                    <div id="searchResults" class="search-results" aria-live="polite" role="listbox"></div>
+                    <div id="searchResults" class="search-results" aria-live="polite" role="listbox"
+                        aria-label="Search results"></div>
                 </li>
 
                 <!-- TIZOLA -->
@@ -170,26 +654,28 @@
                 <li class="nav-user" id="navUser">
 
                     <button type="button" class="nav-user-btn" id="userMenuBtn" aria-label="User menu"
-                        aria-haspopup="true" aria-expanded="false">
+                        aria-haspopup="menu" aria-controls="userDropdown" aria-expanded="false">
 
-                        👤
+                        <svg class="icon" aria-hidden="true" focusable="false">
+                            <use href="#icon-user"></use>
+                        </svg>
                         <span id="userNameDisplay">Account</span>
 
                     </button>
 
-                    <div class="user-dropdown" id="userDropdown">
+                    <div class="user-dropdown" id="userDropdown" role="menu">
 
-                        <a href="#" id="myBookingsLink">
+                        <a href="#myBookingsSection" id="myBookingsLink" role="menuitem">
                             My Bookings
                         </a>
 
-                        <a href="#" id="myFavouritesLink">
+                        <a href="#myFavouritesSection" id="myFavouritesLink" role="menuitem">
                             My Favourites
                         </a>
 
-                        <a href="#" id="logoutLink">
+                        <button type="button" id="logoutLink" role="menuitem">
                             Logout
-                        </a>
+                        </button>
 
                     </div>
 
@@ -199,9 +685,11 @@
                 <li class="nav-cart">
 
                     <button type="button" class="nav-cart-btn" id="navCartBtn" aria-label="Open shopping cart"
-                        aria-expanded="false">
+                        aria-controls="cartPanel" aria-expanded="false">
 
-                        🛒
+                        <svg class="icon" aria-hidden="true" focusable="false">
+                            <use href="#icon-cart"></use>
+                        </svg>
                         <span class="cart-count" id="navCartCount">
                             0
                         </span>
@@ -222,10 +710,18 @@
          MAIN
          ========================================================= -->
 
-    <main>
+    <main id="main">
 
         <!-- HERO -->
         <section class="hero" id="home">
+
+            <div class="hero-slides" aria-hidden="true">
+                <div class="hero-slide"></div>
+                <div class="hero-slide"></div>
+                <div class="hero-slide"></div>
+                <div class="hero-slide"></div>
+                <div class="hero-slide"></div>
+            </div>
 
             <div class="hero-overlay"></div>
 
@@ -237,9 +733,8 @@
 
                 <h1 class="hero-title">
                     FOODIES
-                    <span
-                        style="display: block; font-size: clamp(0.9rem, 2.5vw, 1.2rem); font-family: var(--font-body); letter-spacing: 1px; margin-top: 16px; color: var(--color-muted-gold); text-transform: uppercase;">
-                        Bakery, Cakes & Fast Food in Kodad
+                    <span class="hero-kicker">
+                        Bakery, Cakes &amp; Fast Food in Kodad
                     </span>
                 </h1>
 
@@ -254,11 +749,11 @@
 
                 <div class="hero-buttons">
 
-                    <a href="/menu" class="btn btn-primary">
+                    <a href="#menu" class="btn btn-primary">
                         Explore Menu
                     </a>
 
-                    <a href="/booking" class="btn btn-secondary">
+                    <a href="#booking" class="btn btn-secondary">
                         Book a Table
                     </a>
 
@@ -280,32 +775,40 @@
 
 
         <!-- HIGHLIGHTS -->
-        <section class="highlights" aria-label="Highlights">
+        <section class="highlights" id="highlights" aria-label="Highlights">
 
             <div class="container">
 
                 <div class="highlights-grid">
 
                     <div class="highlight-card">
-                        <div class="highlight-icon">🍽️</div>
+                        <div class="highlight-icon"><svg class="icon" aria-hidden="true" focusable="false">
+                                <use href="#icon-utensils"></use>
+                            </svg></div>
                         <div class="highlight-number">10+</div>
                         <p>Popular Dishes</p>
                     </div>
 
                     <div class="highlight-card">
-                        <div class="highlight-icon">🎂</div>
+                        <div class="highlight-icon"><svg class="icon" aria-hidden="true" focusable="false">
+                                <use href="#icon-cake"></use>
+                            </svg></div>
                         <div class="highlight-number">Custom</div>
                         <p>Cakes &amp; Celebrations</p>
                     </div>
 
                     <div class="highlight-card">
-                        <div class="highlight-icon">👨‍👩‍👧‍👦</div>
+                        <div class="highlight-icon"><svg class="icon" aria-hidden="true" focusable="false">
+                                <use href="#icon-family"></use>
+                            </svg></div>
                         <div class="highlight-number">Family</div>
                         <p>Friendly Dining</p>
                     </div>
 
                     <div class="highlight-card">
-                        <div class="highlight-icon">🥐</div>
+                        <div class="highlight-icon"><svg class="icon" aria-hidden="true" focusable="false">
+                                <use href="#icon-bakery"></use>
+                            </svg></div>
                         <div class="highlight-number">Fresh</div>
                         <p>Bakery Favourites</p>
                     </div>
@@ -344,7 +847,9 @@
                         <div class="about-features">
 
                             <div class="about-feature">
-                                <span class="about-feature-icon">🥖</span>
+                                <span class="about-feature-icon"><svg class="icon" aria-hidden="true" focusable="false">
+                                        <use href="#icon-bakery"></use>
+                                    </svg></span>
                                 <div>
                                     <strong>Fresh Bakery</strong>
                                     <p>Daily baked goods, breads &amp; pastries.</p>
@@ -352,7 +857,9 @@
                             </div>
 
                             <div class="about-feature">
-                                <span class="about-feature-icon">🎂</span>
+                                <span class="about-feature-icon"><svg class="icon" aria-hidden="true" focusable="false">
+                                        <use href="#icon-cake"></use>
+                                    </svg></span>
                                 <div>
                                     <strong>Custom Cakes</strong>
                                     <p>Designed for your special moments.</p>
@@ -360,7 +867,9 @@
                             </div>
 
                             <div class="about-feature">
-                                <span class="about-feature-icon">👪</span>
+                                <span class="about-feature-icon"><svg class="icon" aria-hidden="true" focusable="false">
+                                        <use href="#icon-family"></use>
+                                    </svg></span>
                                 <div>
                                     <strong>Family Dining</strong>
                                     <p>Comfortable seating for everyone.</p>
@@ -368,7 +877,9 @@
                             </div>
 
                             <div class="about-feature">
-                                <span class="about-feature-icon">🛵</span>
+                                <span class="about-feature-icon"><svg class="icon" aria-hidden="true" focusable="false">
+                                        <use href="#icon-truck"></use>
+                                    </svg></span>
                                 <div>
                                     <strong>Takeaway &amp; Delivery</strong>
                                     <p>Enjoy Foodies at home.</p>
@@ -380,7 +891,10 @@
                     </div>
 
                     <div class="about-image">
-                        <img id="aboutImage" src="" alt="About Foodies" style="display:none;" />
+                        <img id="aboutImage"
+                            src="https://images.unsplash.com/photo-1514933651103-005eec06c04b?q=80&amp;w=1200&amp;auto=format&amp;fit=crop"
+                            alt="Foodies restaurant on Kodad Main Road" width="800" height="600" loading="lazy"
+                            decoding="async" />
                     </div>
 
                 </div>
@@ -405,13 +919,9 @@
 
                 <div class="featured-grid" id="featuredGrid">
 
-                    <div class="featured-skeleton" aria-hidden="true">
-
-                        <div class="skeleton-card"></div>
-                        <div class="skeleton-card"></div>
-                        <div class="skeleton-card"></div>
-
-                    </div>
+                    <div class="skeleton-card" aria-hidden="true"></div>
+                    <div class="skeleton-card" aria-hidden="true"></div>
+                    <div class="skeleton-card" aria-hidden="true"></div>
 
                 </div>
 
@@ -442,35 +952,41 @@
                     </div>
                 </noscript>
 
+                <div class="menu-search">
+                    <label for="menuSearchInline" class="form-label">Search menu</label>
+                    <input type="search" id="menuSearchInline" placeholder="Search dishes..." autocomplete="off"
+                        aria-controls="menuGrid" />
+                </div>
+
                 <div class="menu-filters">
 
-                    <div class="filter-group" id="filterGroup">
+                    <div class="filter-group" id="filterGroup" role="group" aria-label="Filter menu by category">
 
-                        <button type="button" class="filter-btn active" data-category="all">
+                        <button type="button" class="filter-btn active" data-category="all" aria-pressed="true">
                             All
                         </button>
 
-                        <button type="button" class="filter-btn" data-category="Biryani">
+                        <button type="button" class="filter-btn" data-category="Biryani" aria-pressed="false">
                             Biryani
                         </button>
 
-                        <button type="button" class="filter-btn" data-category="Fast Food">
+                        <button type="button" class="filter-btn" data-category="Fast Food" aria-pressed="false">
                             Fast Food
                         </button>
 
-                        <button type="button" class="filter-btn" data-category="Chinese">
+                        <button type="button" class="filter-btn" data-category="Chinese" aria-pressed="false">
                             Chinese
                         </button>
 
-                        <button type="button" class="filter-btn" data-category="Cakes">
+                        <button type="button" class="filter-btn" data-category="Cakes" aria-pressed="false">
                             Cakes
                         </button>
 
-                        <button type="button" class="filter-btn" data-category="Bakery">
+                        <button type="button" class="filter-btn" data-category="Bakery" aria-pressed="false">
                             Bakery
                         </button>
 
-                        <button type="button" class="filter-btn" data-category="Beverages">
+                        <button type="button" class="filter-btn" data-category="Beverages" aria-pressed="false">
                             Beverages
                         </button>
 
@@ -481,21 +997,19 @@
 
                 <div class="menu-grid" id="menuGrid">
 
-                    <div class="menu-skeleton" aria-hidden="true">
-
-                        <div class="skeleton-card"></div>
-                        <div class="skeleton-card"></div>
-                        <div class="skeleton-card"></div>
-                        <div class="skeleton-card"></div>
-
-                    </div>
+                    <div class="skeleton-card" aria-hidden="true"></div>
+                    <div class="skeleton-card" aria-hidden="true"></div>
+                    <div class="skeleton-card" aria-hidden="true"></div>
+                    <div class="skeleton-card" aria-hidden="true"></div>
 
                 </div>
 
 
-                <div class="menu-empty" id="menuEmpty" style="display:none;">
+                <div class="menu-empty" id="menuEmpty" role="status" aria-live="polite" style="display:none;">
 
-                    <span class="empty-icon">🍽️</span>
+                    <span class="empty-icon"><svg class="icon" aria-hidden="true" focusable="false">
+                            <use href="#icon-utensils"></use>
+                        </svg></span>
 
                     <p>No dishes found.</p>
 
@@ -504,9 +1018,15 @@
                     </p>
 
                     <button type="button" class="btn btn-primary" id="askFoodiesBtn" style="margin-top:16px;">
-                        🙋 Ask Foodies to Make It
+                        <svg class="icon" aria-hidden="true" focusable="false">
+                            <use href="#icon-ask"></use>
+                        </svg>Ask Foodies to Make It
                     </button>
 
+                </div>
+
+                <div class="menu-error" id="menuError" role="alert" style="display:none;">
+                    <p>We couldn't load the menu. Please check your connection and reload the page.</p>
                 </div>
 
             </div>
@@ -537,22 +1057,30 @@
                     <div class="cake-grid">
 
                         <div class="cake-card">
-                            <span class="cake-emoji">🎂</span>
+                            <span class="cake-emoji"><svg class="icon" aria-hidden="true" focusable="false">
+                                    <use href="#icon-cake"></use>
+                                </svg></span>
                             <h4>Birthday Cakes</h4>
                         </div>
 
                         <div class="cake-card">
-                            <span class="cake-emoji">💍</span>
+                            <span class="cake-emoji"><svg class="icon" aria-hidden="true" focusable="false">
+                                    <use href="#icon-ring"></use>
+                                </svg></span>
                             <h4>Anniversary Cakes</h4>
                         </div>
 
                         <div class="cake-card">
-                            <span class="cake-emoji">✨</span>
+                            <span class="cake-emoji"><svg class="icon" aria-hidden="true" focusable="false">
+                                    <use href="#icon-sparkles"></use>
+                                </svg></span>
                             <h4>Custom Cakes</h4>
                         </div>
 
                         <div class="cake-card">
-                            <span class="cake-emoji">🧁</span>
+                            <span class="cake-emoji"><svg class="icon" aria-hidden="true" focusable="false">
+                                    <use href="#icon-cupcake"></use>
+                                </svg></span>
                             <h4>Cupcakes &amp; Pops</h4>
                         </div>
 
@@ -562,6 +1090,11 @@
 
                         <a href="#menu" class="btn btn-primary">
                             Explore Cakes
+                        </a>
+
+                        <a href="https://wa.me/919951000029?text=Hi%20Foodies%2C%20I%27d%20like%20to%20enquire%20about%20a%20custom%20cake."
+                            class="btn btn-outline" target="_blank" rel="noopener noreferrer">
+                            Enquire About a Custom Cake
                         </a>
 
                     </div>
@@ -586,25 +1119,27 @@
                     A Glimpse Inside
                 </h2>
 
-                <div class="gallery-tabs" id="galleryTabs">
+                <div class="gallery-tabs" id="galleryTabs" role="tablist" aria-label="Gallery categories">
 
-                    <button type="button" class="gallery-tab active" data-category="all">
+                    <button type="button" class="gallery-tab active" data-category="all" role="tab"
+                        aria-selected="true">
                         All
                     </button>
 
-                    <button type="button" class="gallery-tab" data-category="Food">
+                    <button type="button" class="gallery-tab" data-category="Food" role="tab" aria-selected="false">
                         Food
                     </button>
 
-                    <button type="button" class="gallery-tab" data-category="Cakes">
+                    <button type="button" class="gallery-tab" data-category="Cakes" role="tab" aria-selected="false">
                         Cakes
                     </button>
 
-                    <button type="button" class="gallery-tab" data-category="Bakery">
+                    <button type="button" class="gallery-tab" data-category="Bakery" role="tab" aria-selected="false">
                         Bakery
                     </button>
 
-                    <button type="button" class="gallery-tab" data-category="Restaurant">
+                    <button type="button" class="gallery-tab" data-category="Restaurant" role="tab"
+                        aria-selected="false">
                         Restaurant
                     </button>
 
@@ -616,18 +1151,24 @@
                 <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image viewer">
 
                     <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Close">
-                        ✕
+                        <svg class="icon" aria-hidden="true" focusable="false">
+                            <use href="#icon-close"></use>
+                        </svg>
                     </button>
 
                     <button type="button" class="lightbox-prev" id="lightboxPrev" aria-label="Previous">
-                        ‹
+                        <svg class="icon" aria-hidden="true" focusable="false">
+                            <use href="#icon-chevron-left"></use>
+                        </svg>
                     </button>
 
                     <button type="button" class="lightbox-next" id="lightboxNext" aria-label="Next">
-                        ›
+                        <svg class="icon" aria-hidden="true" focusable="false">
+                            <use href="#icon-chevron-right"></use>
+                        </svg>
                     </button>
 
-                    <img class="lightbox-image" id="lightboxImage" src="" alt="Enlarged gallery view" />
+                    <img class="lightbox-image" id="lightboxImage" alt="Enlarged gallery view" decoding="async" />
 
                 </div>
 
@@ -657,8 +1198,18 @@
                             0.0
                         </span>
 
-                        <div class="rating-stars" id="avgStars">
-                            ☆☆☆☆☆
+                        <div class="rating-stars" id="avgStars" aria-hidden="true">
+                            <svg class="icon star-empty" aria-hidden="true" focusable="false">
+                                <use href="#icon-star-outline"></use>
+                            </svg><svg class="icon star-empty" aria-hidden="true" focusable="false">
+                                <use href="#icon-star-outline"></use>
+                            </svg><svg class="icon star-empty" aria-hidden="true" focusable="false">
+                                <use href="#icon-star-outline"></use>
+                            </svg><svg class="icon star-empty" aria-hidden="true" focusable="false">
+                                <use href="#icon-star-outline"></use>
+                            </svg><svg class="icon star-empty" aria-hidden="true" focusable="false">
+                                <use href="#icon-star-outline"></use>
+                            </svg>
                         </div>
 
                         <span class="rating-count" id="reviewCount">
@@ -672,13 +1223,9 @@
 
                 <div class="reviews-grid" id="reviewsGrid">
 
-                    <div class="review-skeleton" aria-hidden="true">
-
-                        <div class="skeleton-card"></div>
-                        <div class="skeleton-card"></div>
-                        <div class="skeleton-card"></div>
-
-                    </div>
+                    <div class="skeleton-card" aria-hidden="true"></div>
+                    <div class="skeleton-card" aria-hidden="true"></div>
+                    <div class="skeleton-card" aria-hidden="true"></div>
 
                 </div>
 
@@ -697,42 +1244,53 @@
                                 Your Name
                             </label>
 
-                            <input type="text" id="reviewName" maxlength="100" placeholder="Enter your name" required />
+                            <input type="text" id="reviewName" name="name" maxlength="100" placeholder="Enter your name"
+                                autocomplete="name" required />
 
                         </div>
 
 
                         <div class="form-group">
 
-                            <label>
+                            <span class="form-label" id="ratingLabel">
                                 Rating
-                            </label>
+                            </span>
 
-                            <div class="star-rating" id="starRating" role="radiogroup" aria-label="Choose a rating">
+                            <div class="star-rating" id="starRating" role="group" aria-labelledby="ratingLabel">
 
-                                <button type="button" data-value="1" aria-label="1 star">
-                                    ☆
+                                <button type="button" data-value="1" aria-label="1 star" aria-pressed="false">
+                                    <svg class="icon" aria-hidden="true" focusable="false">
+                                        <use href="#icon-star"></use>
+                                    </svg>
                                 </button>
 
-                                <button type="button" data-value="2" aria-label="2 stars">
-                                    ☆
+                                <button type="button" data-value="2" aria-label="2 stars" aria-pressed="false">
+                                    <svg class="icon" aria-hidden="true" focusable="false">
+                                        <use href="#icon-star"></use>
+                                    </svg>
                                 </button>
 
-                                <button type="button" data-value="3" aria-label="3 stars">
-                                    ☆
+                                <button type="button" data-value="3" aria-label="3 stars" aria-pressed="false">
+                                    <svg class="icon" aria-hidden="true" focusable="false">
+                                        <use href="#icon-star"></use>
+                                    </svg>
                                 </button>
 
-                                <button type="button" data-value="4" aria-label="4 stars">
-                                    ☆
+                                <button type="button" data-value="4" aria-label="4 stars" aria-pressed="false">
+                                    <svg class="icon" aria-hidden="true" focusable="false">
+                                        <use href="#icon-star"></use>
+                                    </svg>
                                 </button>
 
-                                <button type="button" data-value="5" aria-label="5 stars">
-                                    ☆
+                                <button type="button" data-value="5" aria-label="5 stars" aria-pressed="false">
+                                    <svg class="icon" aria-hidden="true" focusable="false">
+                                        <use href="#icon-star"></use>
+                                    </svg>
                                 </button>
 
                             </div>
 
-                            <input type="hidden" id="reviewRatingInput" value="0" />
+                            <input type="hidden" id="reviewRatingInput" name="rating" value="0" />
 
                         </div>
 
@@ -743,7 +1301,7 @@
                                 Your Review
                             </label>
 
-                            <textarea id="reviewComment" rows="3" maxlength="500"
+                            <textarea id="reviewComment" name="comment" rows="3" maxlength="500"
                                 placeholder="Tell us about your experience..." required></textarea>
 
                         </div>
@@ -791,21 +1349,28 @@
                         <ul class="booking-info-list">
 
                             <li>
-                                💬
+                                <svg class="icon" aria-hidden="true" focusable="false">
+                                    <use href="#icon-whatsapp"></use>
+                                </svg>
                                 <strong>WhatsApp us:</strong>
-                                <a href="#" id="whatsappBookingLink">
+                                <a href="https://wa.me/919951000029" id="whatsappBookingLink" target="_blank"
+                                    rel="noopener noreferrer" aria-label="Chat with Foodies on WhatsApp">
                                     099510 00029
                                 </a>
                             </li>
 
                             <li>
-                                📍
+                                <svg class="icon" aria-hidden="true" focusable="false">
+                                    <use href="#icon-map-pin"></use>
+                                </svg>
                                 <strong>Location:</strong>
                                 Kodad Main Road, beside Ranga Theater
                             </li>
 
                             <li>
-                                👥
+                                <svg class="icon" aria-hidden="true" focusable="false">
+                                    <use href="#icon-family"></use>
+                                </svg>
                                 <strong>Groups &amp; families</strong>
                                 welcome
                             </li>
@@ -825,8 +1390,8 @@
                                     Your Name
                                 </label>
 
-                                <input type="text" id="bookName" maxlength="100" placeholder="Enter your name"
-                                    required />
+                                <input type="text" id="bookName" name="name" maxlength="100"
+                                    placeholder="Enter your name" autocomplete="name" required />
 
                             </div>
 
@@ -837,8 +1402,9 @@
                                     Phone Number
                                 </label>
 
-                                <input type="tel" id="bookPhone" inputmode="numeric" maxlength="10" pattern="[0-9]{10}"
-                                    placeholder="10-digit phone number" required />
+                                <input type="tel" id="bookPhone" name="phone" inputmode="numeric" maxlength="10"
+                                    pattern="[0-9]{10}" placeholder="10-digit phone number" autocomplete="tel"
+                                    required />
 
                             </div>
 
@@ -849,8 +1415,8 @@
                                     Number of Guests
                                 </label>
 
-                                <input type="number" id="bookGuests" placeholder="2" min="1" max="50" step="1"
-                                    required />
+                                <input type="number" id="bookGuests" name="guests" placeholder="2" min="1" max="50"
+                                    step="1" inputmode="numeric" required />
 
                             </div>
 
@@ -863,7 +1429,7 @@
                                         Date
                                     </label>
 
-                                    <input type="date" id="bookDate" required />
+                                    <input type="date" id="bookDate" name="date" required />
 
                                 </div>
 
@@ -873,7 +1439,7 @@
                                         Time
                                     </label>
 
-                                    <input type="time" id="bookTime" required />
+                                    <input type="time" id="bookTime" name="time" min="09:00" max="22:00" required />
 
                                 </div>
 
@@ -886,7 +1452,7 @@
                                     Special Requests
                                 </label>
 
-                                <textarea id="bookNotes" rows="2" maxlength="500"
+                                <textarea id="bookNotes" name="notes" rows="2" maxlength="500"
                                     placeholder="Any special occasion, seating preference, or dietary needs?"></textarea>
 
                             </div>
@@ -902,10 +1468,13 @@
                         </form>
 
 
-                        <div class="booking-confirmation" id="bookingConfirmation" style="display:none;">
+                        <div class="booking-confirmation" id="bookingConfirmation" role="status" aria-live="polite"
+                            style="display:none;">
 
                             <div class="confirmation-icon">
-                                ✓
+                                <svg class="icon" aria-hidden="true" focusable="false">
+                                    <use href="#icon-check"></use>
+                                </svg>
                             </div>
 
                             <h3>
@@ -976,7 +1545,9 @@
                     Your Reservations
                 </h2>
 
-                <div id="myBookingsList"></div>
+                <div id="myBookingsList">
+                    <p class="empty-state">No bookings yet.</p>
+                </div>
 
             </div>
 
@@ -997,6 +1568,7 @@
                 </h2>
 
                 <div class="menu-grid" id="myFavouritesGrid">
+                    <p class="empty-state">No favourites yet.</p>
                 </div>
 
             </div>
@@ -1005,38 +1577,31 @@
 
 
         <!-- LOCAL FAQ (For SEO) -->
-        <section class="faq-section" id="faq" style="padding: 60px 0; background: #fff;">
+        <section class="faq-section" id="faq">
             <div class="container">
+                <span class="section-tag">
+                    FAQ
+                </span>
                 <h2 class="section-title">Frequently Asked Questions</h2>
-                <div style="max-width: 800px; margin: 0 auto;">
-                    <details
-                        style="margin-bottom: 16px; padding: 16px; background: var(--color-cream); border-radius: 8px; cursor: pointer;">
-                        <summary style="font-weight: 600; color: var(--color-deep-brown);">Where is Foodies located in
-                            Kodad?</summary>
-                        <p style="margin-top: 12px; color: var(--color-gray);">Foodies is located at Kodad Main Road,
-                            beside Ranga Theater, Kodad, Telangana 508206.</p>
+                <div class="faq-list">
+                    <details class="faq-item">
+                        <summary class="faq-question">Where is Foodies located in Kodad?</summary>
+                        <p class="faq-answer">Foodies is located at Kodad Main Road, beside Ranga Theater, Kodad,
+                            Telangana 508206.</p>
                     </details>
-                    <details
-                        style="margin-bottom: 16px; padding: 16px; background: var(--color-cream); border-radius: 8px; cursor: pointer;">
-                        <summary style="font-weight: 600; color: var(--color-deep-brown);">Does Foodies Kodad deliver?
-                        </summary>
-                        <p style="margin-top: 12px; color: var(--color-gray);">Yes! You can order online via Tizola, or
-                            call us directly for takeaway and delivery options.</p>
+                    <details class="faq-item">
+                        <summary class="faq-question">Does Foodies Kodad deliver?</summary>
+                        <p class="faq-answer">Yes! You can order online via Tizola, or call us directly for takeaway
+                            and delivery options.</p>
                     </details>
-                    <details
-                        style="margin-bottom: 16px; padding: 16px; background: var(--color-cream); border-radius: 8px; cursor: pointer;">
-                        <summary style="font-weight: 600; color: var(--color-deep-brown);">What are Foodies Kodad
-                            timings?</summary>
-                        <p style="margin-top: 12px; color: var(--color-gray);">We are open Monday to Sunday, from 9:00
-                            AM to 10:00 PM.</p>
+                    <details class="faq-item">
+                        <summary class="faq-question">What are Foodies Kodad timings?</summary>
+                        <p class="faq-answer">We are open Monday to Sunday, from 9:00 AM to 10:00 PM.</p>
                     </details>
-                    <details
-                        style="margin-bottom: 16px; padding: 16px; background: var(--color-cream); border-radius: 8px; cursor: pointer;">
-                        <summary style="font-weight: 600; color: var(--color-deep-brown);">Can I order custom birthday
-                            cakes in Kodad?</summary>
-                        <p style="margin-top: 12px; color: var(--color-gray);">Yes, we specialize in custom cakes for
-                            birthdays, anniversaries, and special occasions. Contact us via WhatsApp to place an order.
-                        </p>
+                    <details class="faq-item">
+                        <summary class="faq-question">Can I order custom birthday cakes in Kodad?</summary>
+                        <p class="faq-answer">Yes, we specialize in custom cakes for birthdays, anniversaries, and
+                            special occasions. Contact us via WhatsApp to place an order.</p>
                     </details>
                 </div>
             </div>
@@ -1070,7 +1635,8 @@
                             </p>
 
                             <p>
-                                <a href="#" id="contactWhatsAppLink" class="contact-phone">
+                                <a href="tel:+919951000029" id="contactWhatsAppLink" class="contact-phone"
+                                    aria-label="Call Foodies">
                                     099510 00029
                                 </a>
                             </p>
@@ -1091,10 +1657,9 @@
 
                         <div class="map-placeholder">
 
-                            <p>
-                                📍 Foodies, Kodad Main Road,
-                                beside Ranga Theater
-                            </p>
+                            <iframe class="map-embed" title="Foodies location on Google Maps"
+                                src="https://www.google.com/maps?q=Kodad+Main+Road+beside+Ranga+Theater+Kodad+Telangana&amp;output=embed"
+                                loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
 
                             <a href="https://maps.google.com/maps?q=Kodad+Main+Road+beside+Ranga+Theater+Kodad+Telangana"
                                 target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-small">
@@ -1174,43 +1739,43 @@
                     <ul>
 
                         <li>
-                            <a href="/">
+                            <a href="#home">
                                 Home
                             </a>
                         </li>
 
                         <li>
-                            <a href="/about">
+                            <a href="#about">
                                 About
                             </a>
                         </li>
 
                         <li>
-                            <a href="/menu">
+                            <a href="#menu">
                                 Menu
                             </a>
                         </li>
 
                         <li>
-                            <a href="/gallery">
+                            <a href="#gallery">
                                 Gallery
                             </a>
                         </li>
 
                         <li>
-                            <a href="/reviews">
+                            <a href="#reviews">
                                 Reviews
                             </a>
                         </li>
 
                         <li>
-                            <a href="/booking">
+                            <a href="#booking">
                                 Booking
                             </a>
                         </li>
 
                         <li>
-                            <a href="/contact">
+                            <a href="#contact">
                                 Contact
                             </a>
                         </li>
@@ -1228,7 +1793,8 @@
 
                     <p>
 
-                        <a href="#" id="footerWhatsAppLink">
+                        <a href="https://wa.me/919951000029" id="footerWhatsAppLink" target="_blank"
+                            rel="noopener noreferrer" aria-label="Chat with Foodies on WhatsApp">
                             099510 00029
                         </a>
 
@@ -1244,7 +1810,9 @@
                     <p>
 
                         <a href="admin.html" class="footer-admin-link">
-                            ⚙️ Admin
+                            <svg class="icon" aria-hidden="true" focusable="false">
+                                <use href="#icon-settings"></use>
+                            </svg>Admin
                         </a>
 
                     </p>
@@ -1257,9 +1825,8 @@
             <div class="footer-bottom">
 
                 <p>
-                    &copy; 2026 Foodies. All rights reserved. | Developed by <a
-                        href="mailto:amarachinthaakhil@gmail.com"
-                        style="color: inherit; text-decoration: underline;">amarachinthaakhil</a>
+                    &copy; 2026 Foodies. All rights reserved. | Developed by <a class="dev-link"
+                        href="mailto:amarachinthaakhil@gmail.com">amarachinthaakhil</a>
                 </p>
 
             </div>
@@ -1273,9 +1840,12 @@
          FLOATING CART
          ========================================================= -->
 
-    <button class="cart-floating-btn" id="cartFloatingBtn" aria-label="Open cart" type="button">
+    <button class="cart-floating-btn" id="cartFloatingBtn" aria-label="Open cart" type="button"
+        aria-controls="cartPanel" aria-expanded="false">
 
-        🛒
+        <svg class="icon" aria-hidden="true" focusable="false">
+            <use href="#icon-cart"></use>
+        </svg>
 
         <span class="cart-count" id="cartCount">
             0
@@ -1288,25 +1858,26 @@
     </div>
 
 
-    <aside class="cart-panel" id="cartPanel" aria-label="Shopping cart" aria-hidden="true" role="dialog"
-        aria-modal="true">
+    <aside class="cart-panel" id="cartPanel" aria-labelledby="cartTitle" role="dialog" aria-modal="true">
 
         <div class="cart-header">
 
             <div>
 
-                <h2>
+                <h2 id="cartTitle">
                     Your Cart
                 </h2>
 
-                <span class="cart-item-summary" id="cartItemSummary">
+                <span class="cart-item-summary" id="cartItemSummary" aria-live="polite">
                     0 items
                 </span>
 
             </div>
 
             <button type="button" class="cart-close" id="cartClose" aria-label="Close cart">
-                ✕
+                <svg class="icon" aria-hidden="true" focusable="false">
+                    <use href="#icon-close"></use>
+                </svg>
             </button>
 
         </div>
@@ -1316,7 +1887,9 @@
 
             <div class="cart-empty">
 
-                <span>🛒</span>
+                <span><svg class="icon" aria-hidden="true" focusable="false">
+                        <use href="#icon-cart"></use>
+                    </svg></span>
 
                 <p>
                     Your cart is empty
@@ -1352,7 +1925,7 @@
                     Total
                 </span>
 
-                <strong id="cartTotal">
+                <strong id="cartTotal" aria-live="polite">
                     ₹0
                 </strong>
 
@@ -1360,12 +1933,16 @@
 
 
             <button type="button" class="btn btn-primary cart-order-btn" id="cartOrderBtn" disabled>
-                📱 Order via WhatsApp
+                <svg class="icon" aria-hidden="true" focusable="false">
+                    <use href="#icon-whatsapp"></use>
+                </svg>Order via WhatsApp
             </button>
 
 
             <button type="button" class="btn btn-order cart-tizola-btn" id="cartTizolaBtn">
-                🛵 Order from Tizola
+                <svg class="icon" aria-hidden="true" focusable="false">
+                    <use href="#icon-truck"></use>
+                </svg>Order from Tizola
             </button>
 
         </div>
@@ -1376,7 +1953,9 @@
     <!-- SCROLL TOP -->
 
     <button class="scroll-top" id="scrollTop" aria-label="Scroll to top" type="button">
-        ↑
+        <svg class="icon" aria-hidden="true" focusable="false">
+            <use href="#icon-arrow-up"></use>
+        </svg>
     </button>
 
 
@@ -1389,7 +1968,9 @@
         <div class="auth-modal" role="dialog" aria-modal="true" aria-label="Account">
 
             <button type="button" class="auth-modal-close" id="authModalClose" aria-label="Close account dialog">
-                ✕
+                <svg class="icon" aria-hidden="true" focusable="false">
+                    <use href="#icon-close"></use>
+                </svg>
             </button>
 
 
@@ -1412,7 +1993,8 @@
                                 Username
                             </label>
 
-                            <input type="text" id="loginUsername" maxlength="50" autocomplete="username" required />
+                            <input type="text" id="loginUsername" name="username" maxlength="50" autocomplete="username"
+                                required />
 
                         </div>
 
@@ -1423,8 +2005,8 @@
                                 Password
                             </label>
 
-                            <input type="password" id="loginPassword" maxlength="72" autocomplete="current-password"
-                                required />
+                            <input type="password" id="loginPassword" name="password" maxlength="72"
+                                autocomplete="current-password" required />
 
                         </div>
 
@@ -1473,7 +2055,8 @@
                                 Username
                             </label>
 
-                            <input type="text" id="regUsername" maxlength="50" autocomplete="username" required />
+                            <input type="text" id="regUsername" name="username" maxlength="50" autocomplete="username"
+                                required />
 
                         </div>
 
@@ -1484,8 +2067,8 @@
                                 Phone (10 digits)
                             </label>
 
-                            <input type="tel" id="regPhone" inputmode="numeric" maxlength="10" pattern="[0-9]{10}"
-                                autocomplete="tel" required />
+                            <input type="tel" id="regPhone" name="phone" inputmode="numeric" maxlength="10"
+                                pattern="[0-9]{10}" autocomplete="tel" required />
 
                         </div>
 
@@ -1496,7 +2079,7 @@
                                 Email (optional)
                             </label>
 
-                            <input type="email" id="regEmail" maxlength="100" autocomplete="email" />
+                            <input type="email" id="regEmail" name="email" maxlength="100" autocomplete="email" />
 
                         </div>
 
@@ -1507,8 +2090,8 @@
                                 Password (6–72 chars)
                             </label>
 
-                            <input type="password" id="regPassword" maxlength="72" autocomplete="new-password"
-                                required />
+                            <input type="password" id="regPassword" name="password" maxlength="72" minlength="6"
+                                autocomplete="new-password" required />
 
                         </div>
 
@@ -1519,7 +2102,7 @@
                                 Security Question
                             </label>
 
-                            <input type="text" id="regSecurityQuestion" maxlength="200"
+                            <input type="text" id="regSecurityQuestion" name="securityQuestion" maxlength="200"
                                 placeholder="e.g. What is your pet's name?" required />
 
                         </div>
@@ -1531,7 +2114,8 @@
                                 Security Answer
                             </label>
 
-                            <input type="text" id="regSecurityAnswer" maxlength="200" autocomplete="off" required />
+                            <input type="text" id="regSecurityAnswer" name="securityAnswer" maxlength="200"
+                                autocomplete="off" required />
 
                         </div>
 
@@ -1581,7 +2165,8 @@
                                 Username
                             </label>
 
-                            <input type="text" id="forgotUsername" maxlength="50" autocomplete="username" required />
+                            <input type="text" id="forgotUsername" name="username" maxlength="50"
+                                autocomplete="username" required />
 
                         </div>
 
@@ -1592,7 +2177,8 @@
                                 Security Answer
                             </label>
 
-                            <input type="text" id="forgotSecurityAnswer" maxlength="200" autocomplete="off" required />
+                            <input type="text" id="forgotSecurityAnswer" name="securityAnswer" maxlength="200"
+                                autocomplete="off" required />
 
                         </div>
 
@@ -1603,8 +2189,8 @@
                                 New Password (6–72 chars)
                             </label>
 
-                            <input type="password" id="forgotNewPassword" maxlength="72" autocomplete="new-password"
-                                required />
+                            <input type="password" id="forgotNewPassword" name="password" maxlength="72" minlength="6"
+                                autocomplete="new-password" required />
 
                         </div>
 
@@ -1642,6 +2228,94 @@
     <!-- =========================================================
          JAVASCRIPT
          ========================================================= -->
+
+    <script>
+        (function () {
+            function bindInlineSearch() {
+                var inline = document.getElementById('menuSearchInline');
+                var nav = document.getElementById('menuSearch');
+                if (!inline || !nav) return;
+                inline.addEventListener('input', function () {
+                    nav.value = inline.value;
+                    nav.dispatchEvent(new Event('input', { bubbles: true }));
+                });
+                nav.addEventListener('input', function () {
+                    if (inline.value !== nav.value) inline.value = nav.value;
+                });
+            }
+
+            function observeClass(el, cb) {
+                if (!el) return;
+                cb();
+                new MutationObserver(cb).observe(el, { attributes: true, attributeFilter: ['class'] });
+            }
+
+            function syncStates() {
+                document.querySelectorAll('.filter-btn').forEach(function (btn) {
+                    btn.setAttribute('aria-pressed', btn.classList.contains('active') ? 'true' : 'false');
+                });
+                document.querySelectorAll('.gallery-tab').forEach(function (btn) {
+                    btn.setAttribute('aria-selected', btn.classList.contains('active') ? 'true' : 'false');
+                });
+                document.querySelectorAll('#starRating button').forEach(function (btn) {
+                    btn.setAttribute('aria-pressed', btn.classList.contains('active') ? 'true' : 'false');
+                });
+
+                var userDropdown = document.getElementById('userDropdown');
+                var userMenuBtn = document.getElementById('userMenuBtn');
+                if (userDropdown && userMenuBtn) {
+                    var userOpen = userDropdown.classList.contains('open');
+                    userMenuBtn.setAttribute('aria-expanded', userOpen ? 'true' : 'false');
+                    userDropdown.setAttribute('aria-hidden', userOpen ? 'false' : 'true');
+                }
+
+                var navLinks = document.getElementById('navLinks');
+                var navToggle = document.getElementById('navToggle');
+                if (navLinks && navToggle) {
+                    navToggle.setAttribute('aria-expanded', navLinks.classList.contains('open') ? 'true' : 'false');
+                }
+
+                var cartPanel = document.getElementById('cartPanel');
+                var navCartBtn = document.getElementById('navCartBtn');
+                var cartFloatingBtn = document.getElementById('cartFloatingBtn');
+                if (cartPanel) {
+                    var cartOpen = cartPanel.classList.contains('open');
+                    cartPanel.setAttribute('aria-hidden', cartOpen ? 'false' : 'true');
+                    if (cartOpen) {
+                        cartPanel.removeAttribute('inert');
+                    } else {
+                        cartPanel.setAttribute('inert', '');
+                    }
+                    if (navCartBtn) navCartBtn.setAttribute('aria-expanded', cartOpen ? 'true' : 'false');
+                    if (cartFloatingBtn) cartFloatingBtn.setAttribute('aria-expanded', cartOpen ? 'true' : 'false');
+                }
+
+                var lightbox = document.getElementById('lightbox');
+                if (lightbox) {
+                    lightbox.setAttribute('aria-hidden', lightbox.classList.contains('open') ? 'false' : 'true');
+                }
+            }
+
+            function init() {
+                bindInlineSearch();
+                syncStates();
+
+                observeClass(document.getElementById('filterGroup'), syncStates);
+                observeClass(document.getElementById('galleryTabs'), syncStates);
+                observeClass(document.getElementById('starRating'), syncStates);
+                observeClass(document.getElementById('userDropdown'), syncStates);
+                observeClass(document.getElementById('navLinks'), syncStates);
+                observeClass(document.getElementById('cartPanel'), syncStates);
+                observeClass(document.getElementById('lightbox'), syncStates);
+            }
+
+            if (document.readyState === 'loading') {
+                document.addEventListener('DOMContentLoaded', init);
+            } else {
+                init();
+            }
+        })();
+    </script>
 
     <script src="script.js" defer></script>
 
