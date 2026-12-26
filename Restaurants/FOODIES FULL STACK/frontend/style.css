@@ -278,7 +278,7 @@ h6 {
     z-index: var(--z-nav);
     padding: calc(16px + env(safe-area-inset-top)) 0 16px;
     background: transparent;
-    transition: var(--transition);
+    transition: var(--transition), padding .35s cubic-bezier(.4, 0, .2, 1);
 }
 
 .navbar.scrolled {
@@ -340,8 +340,8 @@ h6 {
     transition: var(--transition);
 }
 
-.nav-links a[href^="#"]:hover::after,
-.nav-links a[href^="#"]:focus-visible::after {
+.nav-links>li>a:not(.btn)[href^="#"]:hover::after,
+.nav-links>li>a:not(.btn)[href^="#"]:focus-visible::after {
     width: 100%;
 }
 
@@ -382,7 +382,7 @@ h6 {
 .nav-search input:focus {
     border-color: var(--color-warm-orange);
     background: rgba(255, 255, 255, .14);
-    box-shadow: 0 0 0 3px rgba(214, 106, 43, 0.2);
+    box-shadow: 0 0 0 3px rgba(168, 78, 27, 0.2);
 }
 
 .nav-search .search-icon {
@@ -518,6 +518,7 @@ h6 {
     border: 0;
     background: transparent;
     cursor: pointer;
+    position: relative;
     z-index: var(--z-floating);
 }
 
@@ -1041,7 +1042,7 @@ h6 {
     flex: 1;
 }
 
-.menu-card .add-to-cart-btn {
+.menu-card .card-footer {
     margin-top: auto;
 }
 
@@ -1132,17 +1133,17 @@ h6 {
     cursor: not-allowed;
 }
 
-/* SMALL FAVOURITE HEART */
+/* SMALL FAVOURITE HEART — 44x44 hit area, 28x28 visual circle */
 .favourite-btn {
     position: absolute;
-    top: 8px;
-    left: 8px;
+    top: 0;
+    left: 0;
     z-index: 2;
 
-    width: 28px;
-    height: 28px;
-    min-width: 28px;
-    min-height: 28px;
+    width: 44px;
+    height: 44px;
+    min-width: 44px;
+    min-height: 44px;
 
     display: flex;
     align-items: center;
@@ -1152,8 +1153,7 @@ h6 {
     border: 0;
     border-radius: 50%;
 
-    background: rgba(255, 255, 255, .92);
-    box-shadow: 0 2px 7px rgba(0, 0, 0, .14);
+    background: transparent;
 
     font-size: 14px;
     line-height: 1;
@@ -1162,12 +1162,36 @@ h6 {
     transition: var(--transition);
 }
 
+/* Visual circle only — the button stays transparent so the hit area is 44px.
+   z-index:-1 stays inside the button's own stacking context (z-index:2). */
+.favourite-btn::before {
+    content: '';
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    z-index: -1;
+
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+
+    background: rgba(255, 255, 255, .92);
+    box-shadow: 0 2px 7px rgba(0, 0, 0, .14);
+
+    pointer-events: none;
+    transition: var(--transition);
+}
+
 .favourite-btn:hover,
 .favourite-btn:focus-visible {
     transform: scale(1.08);
 }
 
-.favourite-btn.active {
+.favourite-btn:focus-visible {
+    outline-offset: -2px;
+}
+
+.favourite-btn.active::before {
     background: rgba(192, 57, 43, .12);
 }
 
@@ -1380,6 +1404,13 @@ h6 {
     }
 }
 
+@media (hover: none),
+(pointer: coarse) {
+    .gallery-item::after {
+        opacity: .85;
+    }
+}
+
 .gallery-item img {
     width: 100%;
     height: 100%;
@@ -1452,9 +1483,15 @@ body:has(.lightbox.open) {
 .lightbox-next {
     top: 50%;
     transform: translateY(-50%);
-    padding: 10px 15px;
+    width: 44px;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
     border-radius: 50%;
     font-size: 2.4rem;
+    line-height: 1;
 }
 
 .lightbox-prev {
@@ -2247,11 +2284,28 @@ body:has(.lightbox.open) {
 
 .my-bookings-section table {
     width: 100%;
-    border-collapse: collapse;
+    border-collapse: separate;
+    border-spacing: 0;
     background: var(--color-white);
     border-radius: var(--radius-sm);
     overflow: hidden;
     box-shadow: var(--shadow-sm);
+}
+
+.my-bookings-section thead th:first-child {
+    border-top-left-radius: var(--radius-sm);
+}
+
+.my-bookings-section thead th:last-child {
+    border-top-right-radius: var(--radius-sm);
+}
+
+.my-bookings-section tbody tr:last-child td:first-child {
+    border-bottom-left-radius: var(--radius-sm);
+}
+
+.my-bookings-section tbody tr:last-child td:last-child {
+    border-bottom-right-radius: var(--radius-sm);
 }
 
 .my-bookings-section th {
@@ -2269,14 +2323,17 @@ body:has(.lightbox.open) {
 
 .badge.pending {
     background: #8A4B12;
+    color: #fff;
 }
 
 .badge.confirmed {
     background: #1e7a4a;
+    color: #fff;
 }
 
 .badge.cancelled {
     background: #a93226;
+    color: #fff;
 }
 
 /* ============================================================
@@ -2288,7 +2345,24 @@ body:has(.lightbox.open) {
         gap: 10px;
     }
 
-    /* Hides top search on tablets to prevent nav overflow */
+    .nav-links a {
+        font-size: .85rem;
+    }
+
+    /* Shrink the search field instead of removing it, so tablet users keep it */
+    .nav-search {
+        flex: 0 1 170px;
+        min-width: 0;
+    }
+
+    .nav-search input {
+        width: 100%;
+        min-width: 0;
+    }
+}
+
+/* Only the narrow tablet band hides it: no drawer yet, no room in the bar */
+@media (max-width: 980px) and (min-width: 769px) {
     .nav-search {
         display: none;
     }
@@ -2410,6 +2484,7 @@ body:has(.lightbox.open) {
 
     .nav-search {
         width: 100%;
+        flex: 1 1 100%;
         display: flex;
         order: 0;
     }
@@ -2549,10 +2624,7 @@ body:has(.lightbox.open) {
         gap: 12px;
     }
 
-    .featured-grid,
-    .reviews-grid {
-        grid-template-columns: 1fr;
-    }
+    /* .featured-grid / .reviews-grid already collapse to 1fr at ≤768px */
 
     .menu-grid {
         grid-template-columns: 1fr 1fr;
@@ -2606,11 +2678,12 @@ body:has(.lightbox.open) {
     }
 
     .favourite-btn {
+        font-size: 13px;
+    }
+
+    .favourite-btn::before {
         width: 27px;
         height: 27px;
-        min-width: 27px;
-        min-height: 27px;
-        font-size: 13px;
     }
 
 }
@@ -2692,23 +2765,15 @@ body:has(.lightbox.open) {
 /* 2. Tap Targets (Min 44x44px; no overlapping hitboxes on adjacent/destructive controls) */
 @media (max-width: 768px) {
 
-    .favourite-btn,
-    .nav-toggle {
-        position: relative;
-    }
-
     .nav-toggle::after {
         content: '';
         position: absolute;
         inset: -12px;
     }
 
-    /* 28px heart + 9px bleed (1px clipped at the card edge) = 45px; at the 27px ≤425px size it is 44px */
-    .favourite-btn::after {
-        content: '';
-        position: absolute;
-        inset: -9px;
-    }
+    /* .favourite-btn already owns a real 44x44 hit area (see base rule),
+       so no pseudo-element bleed is needed and nothing can be clipped by
+       .card-image's overflow: hidden. */
 
     .cart-remove-btn,
     .quantity-btn,
@@ -2771,13 +2836,15 @@ body:has(.lightbox.open) {
     color: var(--color-warm-orange);
 }
 
-/* 6. Better Star Rating Hover */
+/* 6. Better Star Rating Hover — lights up stars 1..N (previous siblings) */
 .star-rating:hover button {
     color: #9A8B7D;
 }
 
-.star-rating:hover button:hover,
-.star-rating:hover button:hover~button {
+.star-rating button:hover,
+.star-rating button:focus-visible,
+.star-rating button:has(~ button:hover),
+.star-rating button:has(~ button:focus-visible) {
     color: var(--color-muted-gold);
 }
 
@@ -2794,21 +2861,23 @@ body:has(.lightbox.open) {
 @media (hover: none),
 (pointer: coarse) {
 
-    .btn-primary:hover,
-    .btn-primary:focus-visible,
-    .btn-secondary:hover,
-    .btn-secondary:focus-visible,
-    .btn-order:hover,
-    .btn-order:focus-visible,
-    .highlight-card:hover,
-    .featured-card:hover,
-    .menu-card:hover,
-    .add-to-cart-btn:hover:not(:disabled),
-    .favourite-btn:hover,
-    .favourite-btn:focus-visible,
-    .nav-cart-btn:hover,
-    .nav-cart-btn:focus-visible,
-    .cart-tizola-btn:hover {
+    /* :hover:not(:active) — sticky hover is neutralised, but the
+       :active press state defined earlier still wins on tap. */
+    .btn-primary:hover:not(:active),
+    .btn-primary:focus-visible:not(:active),
+    .btn-secondary:hover:not(:active),
+    .btn-secondary:focus-visible:not(:active),
+    .btn-order:hover:not(:active),
+    .btn-order:focus-visible:not(:active),
+    .highlight-card:hover:not(:active),
+    .featured-card:hover:not(:active),
+    .menu-card:hover:not(:active),
+    .add-to-cart-btn:hover:not(:disabled):not(:active),
+    .favourite-btn:hover:not(:active),
+    .favourite-btn:focus-visible:not(:active),
+    .nav-cart-btn:hover:not(:active),
+    .nav-cart-btn:focus-visible:not(:active),
+    .cart-tizola-btn:hover:not(:active) {
         transform: none !important;
     }
 }
